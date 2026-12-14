@@ -1,0 +1,14 @@
+{
+  "appId": "ao.meddesp.quiz",
+  "appName": "MedDesp Quiz",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f3d3e"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "iconColor": "#E4572E"
+    }
+  }
+}

@@ -3,6 +3,7 @@ name: Gerar APK Android
 on:
   push:
     branches: [ main ]
+    paths-ignore: [ '**.md', 'tests/**' ]
     tags: [ 'v*' ]
   workflow_dispatch:
 

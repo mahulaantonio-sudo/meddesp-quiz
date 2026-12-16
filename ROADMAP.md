@@ -1,6 +1,8 @@
 # Plano de melhorias (prioridade de cima para baixo)
 
 ## Próximas
+- [ ] **Atlas 3D — fase 2**: modelos anatómicos reais com licença aberta (Z-Anatomy/BodyParts3D, CC BY-SA) convertidos para GLB; ombro e tornozelo; animação de mecanismos de lesão (pivot-shift, valgo); plano da sonda ecográfica sobre o modelo ao lado da imagem eco.
+- [ ] Atlas 3D: mais casos de localização (canto posterolateral, raízes meniscais, plica, gordura de Hoffa) e ligação de cada questão de joelho a uma estrutura 3D (`estrutura3d`).
 - [ ] **Meu atlas**: o utilizador importa/fotografa as suas próprias imagens ecográficas (guardadas só no telemóvel, IndexedDB), marca normal/patológico + estrutura + diagnóstico, e a app gera questões com elas. Aviso de anonimização.
 - [ ] **Referências às figuras dos livros** em cada questão/imagem (ex.: “ver Iriarte & Pedret, Fig. 20-7, p. 372”) — só número de figura e página, sem copiar a imagem.
 - [ ] **Repetição espaçada** (Leitner/SM-2) para o desafio diário em vez de “últimos erros”.
@@ -16,5 +18,6 @@
 - (vazio)
 
 ## Feito
+- v1.3.0 — Atlas 3D do joelho (18 estruturas, camadas, vistas) e Quiz 3D de localização.
 - v1.2.0 — versão para computador (Windows, Mac, Linux) com lembrete na bandeja.
 - v1.1.0 — 3420 questões, desafio diário, leitura 30 min, lembretes, ecografia, suporte diagnóstico, Clase Taller, ícones SVG, assinatura fixa.

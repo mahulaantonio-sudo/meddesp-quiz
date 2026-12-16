@@ -145,3 +145,15 @@ p{line-height:1.5}
 .tag.t-imagem{background:#e2f2ff;color:#145a8a}
 @media (prefers-color-scheme:dark){.supbox,.mecbox{background:rgba(0,0,0,.2)}.tag.t-imagem{background:#12324a;color:#9fd2ff}.hero .btn.sec{color:#fff}}
 .icone[hidden]{display:none}
+
+/* Atlas 3D */
+.a3d{position:relative;height:min(58vh,520px);min-height:300px;border-radius:var(--r);overflow:hidden;border:1px solid var(--linha);
+  background:radial-gradient(circle at 50% 40%,#ffffff 0,#e3eef0 70%);margin-bottom:10px;touch-action:none}
+.a3d canvas{display:block;width:100%;height:100%}
+.a3d-legendas{position:absolute;inset:0;pointer-events:none}
+.a3d-leg{position:absolute;transform:translate(-50%,-50%);background:rgba(15,61,62,.86);color:#fff;font-size:11px;line-height:1.2;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.a3d-leg.on{background:var(--acento);font-weight:600;z-index:2}
+.a3d-barra{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.chips.mini{gap:6px;margin:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.chips.mini .chip{padding:6px 11px;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;flex:none}
+.a3d-info p{margin:6px 0;font-size:14.5px;line-height:1.45}

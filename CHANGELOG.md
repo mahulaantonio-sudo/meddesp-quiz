@@ -1,5 +1,12 @@
 # Registo de alterações
 
+## v1.3.0 — 2026-12-16
+- **Atlas 3D do joelho** (joelho direito, modelo esquemático desenhado por código): rodar, zoom, vistas anterior/medial/lateral/posterior/planalto
+- 18 estruturas selecionáveis (ossos, ligamentos, meniscos, tendões) com anatomia, mecanismo de lesão, técnica de exame associada e questões relacionadas
+- Dissecção por camadas, ocultar/isolar estruturas e legendas
+- **Quiz 3D**: 10 questões por sessão — casos clínicos em que se toca na estrutura lesada no modelo (18 casos) + localização direta
+- three.js r158 incluído localmente (funciona offline)
+
 ## v1.2.0 — 2026-12-16
 - Versão para computador (Electron): Windows (instalador e portátil), Mac (.dmg) e Linux (AppImage), com a mesma app offline
 - Lembrete diário por notificação do sistema no computador; a app fica na bandeja e arranca com o sistema enquanto o lembrete estiver ativo

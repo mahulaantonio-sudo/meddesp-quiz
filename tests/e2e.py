@@ -10,6 +10,10 @@ async def main():
         for modo in ['Quiz rápido', 'Ecografia', 'Atlas de técnicas', 'Clase Taller', 'Casos clínicos']:
             await pg.click('#btnInicio'); await pg.click(f'text={modo}'); await pg.wait_for_timeout(400)
             if await pg.locator('.opcao').count(): await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)
+        # Atlas 3D: abrir, tocar no modelo, mudar camadas/vistas e fazer uma questão do quiz 3D
+        await pg.click('#btnInicio'); await pg.click('text=Atlas 3D do joelho'); await pg.wait_for_selector('.a3d canvas')
+        await pg.click('.a3d canvas'); await pg.click('text=Ossos'); await pg.click('text=Planalto'); await pg.click('text=Legendas'); await pg.wait_for_timeout(200)
+        await pg.click('text=Quiz 3D'); await pg.wait_for_selector('.a3d canvas'); await pg.click('.a3d canvas', position={'x': 200, 'y': 230}); await pg.wait_for_timeout(300)
         await pg.click('#btnInicio'); await pg.click('#bDes'); await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)
         await b.close()
         if errs: print('✘ erros JS:', errs); sys.exit(1)

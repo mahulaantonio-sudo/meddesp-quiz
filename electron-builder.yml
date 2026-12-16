@@ -1,0 +1,40 @@
+appId: ao.meddesp.quiz
+productName: MedDesp Quiz
+copyright: MedDesp Quiz — ferramenta educativa
+directories:
+  output: dist-desktop
+  buildResources: build
+files:
+  - desktop/**
+  - www/**
+  - build/icon.png
+  - package.json
+  - "!node_modules/**"
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  shortcutName: MedDesp Quiz
+  artifactName: MedDesp-Quiz-Windows-Instalador-${version}.${ext}
+portable:
+  artifactName: MedDesp-Quiz-Windows-Portatil-${version}.${ext}
+mac:
+  icon: build/icon.png
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch: [universal]
+  artifactName: MedDesp-Quiz-Mac-${version}.${ext}
+linux:
+  icon: build/icon.png
+  category: Education
+  target: [AppImage]
+  artifactName: MedDesp-Quiz-Linux-${version}.${ext}
+publish: null

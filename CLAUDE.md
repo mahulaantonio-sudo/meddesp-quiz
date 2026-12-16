@@ -1,6 +1,6 @@
 # MedDesp Quiz — instruções para sessões de manutenção
 
-App Android (Capacitor) de quiz de Medicina Desportiva para estudantes/internos. Código web offline em `www/`; o APK é compilado pelo GitHub Actions (`.github/workflows/build-apk.yml`) em cada push para `main` e publicado como release `v<version do package.json>`.
+App Android (Capacitor) e de computador (Electron, `desktop/`) de quiz de Medicina Desportiva para estudantes/internos. Código web offline em `www/`; o APK e os instaladores para Windows/Mac/Linux são compilados pelo GitHub Actions (`.github/workflows/build-apk.yml`, jobs `apk`, `desktop` e `release`) em cada push para `main` e publicados na release `v<version do package.json>`. Testar o Electron localmente: `npx electron-builder --linux AppImage` e arrancar `dist-desktop/linux-unpacked/meddesp-quiz --no-sandbox` com `xvfb-run`.
 
 ## Regras de conteúdo
 - Português europeu (PT-PT). Nível: estudante universitário / interno.

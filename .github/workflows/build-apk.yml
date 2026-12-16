@@ -1,4 +1,5 @@
 name: Gerar APK Android
+# Compila o APK (Android) e as versões para computador (Windows, Mac, Linux) e publica tudo na release v<versão>.
 
 on:
   push:
@@ -63,8 +64,53 @@ jobs:
           name: MedDesp-Quiz-apk
           path: MedDesp-Quiz.apk
 
-      - name: Publicar release com o APK (v + versão do package.json)
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Compilar app para computador
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --publish never
+
+      - name: Guardar instaladores
+        uses: actions/upload-artifact@v4
+        with:
+          name: MedDesp-Quiz-${{ runner.os }}
+          path: |
+            dist-desktop/*.exe
+            dist-desktop/*.dmg
+            dist-desktop/*.AppImage
+          if-no-files-found: error
+
+  release:
+    needs: [apk, desktop]
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Ler versão
+        run: echo "VERSAO=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: saida
+          merge-multiple: true
+
+      - name: Publicar release v${{ env.VERSAO }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSAO }}
@@ -72,6 +118,9 @@ jobs:
           target_commitish: ${{ github.sha }}
           make_latest: true
           body: |
-            APK de estudo de Medicina Desportiva (Android). Instalar: descarregar MedDesp-Quiz.apk e autorizar a instalação de fontes desconhecidas.
-            Atualiza por cima da versão anterior sem perder o progresso (a partir da v1.1.0).
-          files: MedDesp-Quiz.apk
+            MedDesp Quiz — estudo de Medicina Desportiva.
+            • Android: MedDesp-Quiz.apk (autorizar instalação de fontes desconhecidas; atualiza por cima sem perder o progresso).
+            • Windows: MedDesp-Quiz-Windows-Instalador (ou a versão Portátil, sem instalar). Se aparecer o aviso do SmartScreen: “Mais informações” → “Executar mesmo assim”.
+            • Mac: MedDesp-Quiz-Mac.dmg — na primeira vez, clique direito na app → Abrir.
+            • Linux: MedDesp-Quiz-Linux.AppImage (dar permissão de execução).
+          files: saida/*

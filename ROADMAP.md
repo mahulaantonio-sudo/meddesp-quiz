@@ -16,4 +16,5 @@
 - (vazio)
 
 ## Feito
+- v1.2.0 — versão para computador (Windows, Mac, Linux) com lembrete na bandeja.
 - v1.1.0 — 3420 questões, desafio diário, leitura 30 min, lembretes, ecografia, suporte diagnóstico, Clase Taller, ícones SVG, assinatura fixa.

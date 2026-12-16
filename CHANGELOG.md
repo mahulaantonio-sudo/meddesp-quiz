@@ -1,5 +1,10 @@
 # Registo de alterações
 
+## v1.2.0 — 2026-12-16
+- Versão para computador (Electron): Windows (instalador e portátil), Mac (.dmg) e Linux (AppImage), com a mesma app offline
+- Lembrete diário por notificação do sistema no computador; a app fica na bandeja e arranca com o sistema enquanto o lembrete estiver ativo
+- Release única com APK + instaladores de computador
+
 ## v1.1.0 — 2026-12-14
 - 3420 questões (105 redigidas + 3315 geradas de 157 lesões, 19 técnicas, 19 imagens)
 - Desafio diário de 20 questões, sequência de dias e leitura guiada de 30 min

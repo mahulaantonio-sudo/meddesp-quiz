@@ -1,12 +1,14 @@
 {
   "name": "meddesp-quiz",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Quiz de Medicina Desportiva: exame objetivo, mecanismos de lesão, diagnóstico por estrutura, tratamento e atualizações — com técnicas animadas.",
   "private": true,
   "scripts": {
     "android:init": "npx cap add android && npx capacitor-assets generate --android",
     "android:sync": "npx cap sync android",
-    "web:single": "node scripts/build-single.js"
+    "web:single": "node scripts/build-single.js",
+    "desktop": "electron .",
+    "desktop:build": "electron-builder"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",
@@ -16,6 +18,11 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^6.1.2"
-  }
+    "@capacitor/cli": "^6.1.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "main": "desktop/main.js",
+  "author": "MedDesp Quiz",
+  "homepage": "https://github.com/mahulaantonio-sudo/meddesp-quiz"
 }

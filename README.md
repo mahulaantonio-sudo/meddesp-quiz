@@ -55,3 +55,13 @@ Edite `www/js/questoes.js` (ou `mecanismos.js`). Formato:
 Faça commit: o GitHub gera um APK novo automaticamente.
 
 > Ferramenta educativa. Não substitui o juízo clínico nem a consulta das fontes originais.
+
+## Versão para computador (v1.2)
+Na página de [Releases](https://github.com/mahulaantonio-sudo/meddesp-quiz/releases/latest):
+- **Windows**: `MedDesp-Quiz-Windows-Instalador-…exe` (ou `…Portatil…exe`, corre sem instalar). Aviso do SmartScreen → *Mais informações* → *Executar mesmo assim* (a app não tem assinatura comercial).
+- **Mac**: `MedDesp-Quiz-Mac-…dmg` → arrastar para Aplicações; na primeira vez, clique direito → *Abrir*.
+- **Linux**: `MedDesp-Quiz-Linux-…AppImage` → dar permissão de execução.
+
+Com o lembrete ativo, a app fica na bandeja do sistema e arranca com o computador para avisar à hora escolhida. O progresso do PC é independente do telemóvel.
+
+Desenvolvimento: `npm run desktop` (abre a app) · `npm run desktop:build` (gera os instaladores em `dist-desktop/`).

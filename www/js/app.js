@@ -165,16 +165,20 @@
 
   /* ---------- lembretes (notificação local diária) ---------- */
   function lembretes() {
-    const LN = CAP && CAP.LocalNotifications;
+    const LN = CAP && CAP.LocalNotifications, DK = window.desktop;
     const box = el(`<section><h1>Lembrete diário</h1><p class="sub">Notificação no telemóvel para o desafio de 20 questões e os 30 min de leitura.</p>
       <div class="cartao"><label class="campo">Hora <input type="time" id="hh" value="${esc(P.lembrete.h)}"></label>
       <label class="campo"><input type="checkbox" id="on" ${P.lembrete.on ? 'checked' : ''}> Ativar lembrete diário</label>
       <button class="btn" id="gv">${ic('check', 18)} Guardar</button>
-      <p class="fonte">${LN ? 'As notificações funcionam mesmo com a app fechada.' : 'Pré-visualização no browser: as notificações só funcionam na app Android instalada.'}</p></div></section>`);
+      <p class="fonte">${LN ? 'As notificações funcionam mesmo com a app fechada.' : DK ? 'No computador, a app fica na bandeja do sistema e arranca com o computador enquanto o lembrete estiver ativo.' : 'Pré-visualização no browser: as notificações só funcionam na app instalada (Android ou computador).'}</p></div></section>`);
     $app.append(box);
     box.querySelector('#gv').onclick = async () => {
       P.lembrete = { on: box.querySelector('#on').checked, h: box.querySelector('#hh').value || '07:00' }; guardar();
-      if (!LN) { aviso('Guardado. As notificações ficam ativas na app Android.'); return; }
+      if (!LN && DK) {
+        try { await DK.setLembrete(P.lembrete); aviso(P.lembrete.on ? `Lembrete diário às ${P.lembrete.h}.` : 'Lembrete desativado.'); } catch (e) { aviso('Não foi possível agendar: ' + e.message); }
+        return;
+      }
+      if (!LN) { aviso('Guardado. As notificações ficam ativas na app instalada.'); return; }
       try {
         await LN.cancel({ notifications: [{ id: 1 }] });
         if (P.lembrete.on) {
@@ -427,5 +431,6 @@
     </section>`));
   }
 
+  try { if (window.desktop && !(CAP && CAP.LocalNotifications)) window.desktop.setLembrete(P.lembrete); } catch (e) {}
   ir(inicio);
 })();

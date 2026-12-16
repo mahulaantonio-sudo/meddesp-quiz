@@ -18,9 +18,18 @@ for (const t of window.TALLERES) for (const tk of t.tarefas) {
   if (tk.startsWith('g:')) { const [, n, s] = tk.split(':'); const i = window.BASE.findIndex(b => b.n === n); ok = i >= 0 && ids.has('g' + i + '_' + s); }
   if (!ok) falha(`tarefa inexistente ${tk} em ${t.id}`);
 }
-const A3 = window.ATLAS3D, a3ids = new Set(A3.ESTRUTURAS.map(e => e.id));
-if (a3ids.size !== A3.ESTRUTURAS.length) falha('atlas 3D: id de estrutura duplicado');
-for (const e of A3.ESTRUTURAS) { if (!A3.CAMADAS[e.camada]) falha('atlas 3D: camada inválida ' + e.id); if (e.tec && !window.TECNICAS.some(t => t.id === e.tec)) falha('atlas 3D: técnica inexistente ' + e.id); if (!e.desc || !e.lesao) falha('atlas 3D: texto em falta ' + e.id); }
-for (const c of A3.CASOS) if (!a3ids.has(c.alvo)) falha('atlas 3D: alvo inexistente ' + c.alvo);
-console.log(`${Q.length} questões · ${window.BASE.length} lesões · ${window.TECNICAS.length} técnicas · ${Object.keys(window.ECO.IMG).length} imagens · ${window.TALLERES.length} talleres · atlas 3D: ${A3.ESTRUTURAS.length} estruturas, ${A3.CASOS.length} casos`);
+const A3 = window.ATLAS3D; let a3n = 0, a3c = 0;
+for (const [rk, R] of Object.entries(A3.REGIOES)) {
+  const ids = new Set(R.E.map(e => e.id)); a3n += R.E.length; a3c += R.CASOS.length;
+  if (ids.size !== R.E.length) falha(`atlas 3D ${rk}: id de estrutura duplicado`);
+  for (const e of R.E) { if (!R.camadas[e.camada]) falha(`atlas 3D ${rk}: camada inválida ${e.id}`); if (e.tec && !window.TECNICAS.some(t => t.id === e.tec)) falha(`atlas 3D ${rk}: técnica inexistente ${e.id}`); if (!e.desc || !e.lesao || !e.kw) falha(`atlas 3D ${rk}: texto em falta ${e.id}`); }
+  for (const c of R.CASOS) if (!ids.has(c.alvo)) falha(`atlas 3D ${rk}: alvo inexistente ${c.alvo}`);
+  // cada estrutura tem geometria: real (modelo) ou esquemática
+  global.window.A3D_DADOS = {}; require(d('modelos/' + R.modelo + '.js'));
+  const reais = new Set(Object.keys(window.A3D_DADOS[R.modelo].partes)), esq = new Set();
+  R.esquema({ tubo: id => esq.add(id), fita: id => esq.add(id), menisco: id => esq.add(id), anel: id => esq.add(id) });
+  for (const e of R.E) if (!reais.has(e.id) && !esq.has(e.id)) falha(`atlas 3D ${rk}: sem geometria ${e.id}`);
+  for (const id of [...reais, ...esq]) if (!ids.has(id)) falha(`atlas 3D ${rk}: geometria sem estrutura ${id}`);
+}
+console.log(`${Q.length} questões · ${window.BASE.length} lesões · ${window.TECNICAS.length} técnicas · ${Object.keys(window.ECO.IMG).length} imagens · ${window.TALLERES.length} talleres · atlas 3D: ${Object.keys(A3.REGIOES).length} regiões, ${a3n} estruturas, ${a3c} casos`);
 if (erros) { console.error(`${erros} erro(s)`); process.exit(1); } else console.log('✔ banco de questões válido');

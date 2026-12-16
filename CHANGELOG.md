@@ -1,5 +1,13 @@
 # Registo de alterações
 
+## v1.4.0 — 2026-12-16
+- **Atlas 3D com anatomia real**: ossos e músculos derivados do BodyParts3D (CC BY-SA 2.1 JP), recortados e simplificados; modelos carregados só quando se abre cada região
+- Ligamentos, meniscos e lábrum (ausentes no BodyParts3D) redesenhados e ajustados às superfícies dos ossos reais (assinalados como “esquemático”)
+- **Joelho** remodelado (20 estruturas; novos: semimembranoso, gastrocnémio) e 20 casos
+- **Ombro** novo: 16 estruturas (acrómio, glenoide, coracoide, lábrum, coifa, deltoide, longa porção do bicípite, ligamentos AC/CC/coracoacromial) e 16 casos (Bankart, Hill-Sachs, SLAP, Rockwood…)
+- **Tornozelo e pé** novo: 22 estruturas (LPAA, LPC, LPAP, deltoide, sindesmose, Lisfranc, fáscia plantar, Aquiles, peroneais, tibial posterior, 5.º metatarso…) e 17 casos
+- Quiz 3D por região e **Quiz 3D misto**; melhor resultado guardado por região
+
 ## v1.3.0 — 2026-12-16
 - **Atlas 3D do joelho** (joelho direito, modelo esquemático desenhado por código): rodar, zoom, vistas anterior/medial/lateral/posterior/planalto
 - 18 estruturas selecionáveis (ossos, ligamentos, meniscos, tendões) com anatomia, mecanismo de lesão, técnica de exame associada e questões relacionadas

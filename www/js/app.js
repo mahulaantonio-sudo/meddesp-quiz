@@ -123,7 +123,7 @@
       ['dna', 'Por estrutura', 'Ligamento, tendão, músculo…', () => ir(filtro, 'estrutura')],
       ['list-checks', 'Por tipo', 'Exame, mecanismo, tratamento…', () => ir(filtro, 'tipo')],
       ['clapperboard', 'Atlas de técnicas', 'Testes de exame animados', () => ir(atlas)],
-      ['box', 'Atlas 3D do joelho', 'Rodar, dissecar por camadas e localizar estruturas', () => ir(atlas3d)],
+      ['box', 'Atlas 3D', 'Joelho, ombro e tornozelo: rodar, dissecar e localizar', () => ir(atlas3dRegioes)],
       ['timer', 'Exame simulado', '30 questões · 30 minutos', () => ir(quiz, baralhar(Q).slice(0, 30), { titulo: 'Exame simulado', tempo: 30 * 60 })],
       ['rotate-ccw', 'Rever erros', s.erros.length ? `${s.erros.length} questões falhadas` : 'Sem erros pendentes', () => ir(quiz, baralhar(s.erros.map(id => qPorId[id])).slice(0, 30), { titulo: 'Revisão de erros' })],
       ['bell', 'Lembretes', P.lembrete.on ? `Diário às ${P.lembrete.h}` : 'Notificação diária', () => ir(lembretes)],
@@ -421,36 +421,54 @@
 
   /* ---------- Atlas 3D ---------- */
   const A3 = window.ATLAS3D;
-  const a3Est = (id) => A3.ESTRUTURAS.find(e => e.id === id);
-  const a3Questoes = (e) => Q.filter(q => q.regiao === 'Joelho' && e.kw.some(k => ((q.caso || '') + ' ' + q.p + ' ' + (q.e || '')).toLowerCase().includes(k.toLowerCase())));
-  function a3Viewer(caixa, opt) {
-    let v = null;
-    try { v = A3.criar(caixa, opt); } catch (e) { caixa.innerHTML = `<p class="fonte" style="padding:16px">Não foi possível abrir o modelo 3D: ${esc(e.message)}</p>`; }
-    if (v) { pararTimer = () => v.destruir(); window.__a3d = v; } // __a3d: usado pelos testes
-    return v;
+  const a3Est = (reg, id) => A3.REGIOES[reg].E.find(e => e.id === id);
+  const a3Questoes = (reg, e) => Q.filter(q => A3.REGIOES[reg].regioesQ.includes(q.regiao) && e.kw.some(k => ((q.caso || '') + ' ' + q.p + ' ' + (q.e || '')).toLowerCase().includes(k.toLowerCase())));
+  function a3Viewer(caixa, reg, opt, pronto) {
+    caixa.innerHTML = '<p class="fonte a3d-carregar">A carregar o modelo 3D…</p>';
+    A3.carregar(reg, (err) => {
+      if (!caixa.isConnected) return;
+      caixa.innerHTML = '';
+      let v = null;
+      try { if (err) throw err; v = A3.criar(caixa, reg, opt); } catch (e) { caixa.innerHTML = `<p class="fonte" style="padding:16px">Não foi possível abrir o modelo 3D: ${esc(e.message)}</p>`; }
+      if (v) { pararTimer = () => v.destruir(); window.__a3d = v; pronto(v); } // __a3d: usado pelos testes
+    });
   }
-  function a3Barra(v, comVistas = true) {
-    const bar = el(`<div class="a3d-barra"></div>`);
-    if (comVistas) {
-      const vs = el(`<div class="chips mini"></div>`);
-      Object.entries(A3.VISTAS).forEach(([k, x]) => { const c = el(`<button class="chip">${esc(x.nome)}</button>`); c.onclick = () => { v.vista(k); bar.querySelectorAll('.cam').forEach(b => b.classList.add('on')); }; vs.append(c); });
-      bar.append(vs);
-    }
+  function a3Barra(v, reg) {
+    const R = A3.REGIOES[reg], bar = el(`<div class="a3d-barra"></div>`);
+    const vs = el(`<div class="chips mini"></div>`);
+    Object.entries(R.vistas).forEach(([k, x]) => { const c = el(`<button class="chip">${esc(x.nome)}</button>`); c.onclick = () => { v.vista(k); bar.querySelectorAll('.cam').forEach(b => b.classList.add('on')); }; vs.append(c); });
     const cs = el(`<div class="chips mini"></div>`);
-    Object.entries(A3.CAMADAS).forEach(([k, n]) => { const c = el(`<button class="chip on cam">${ic('layers', 14)} ${esc(n)}</button>`); c.onclick = () => { c.classList.toggle('on'); v.camada(k, c.classList.contains('on')); }; cs.append(c); });
+    Object.entries(R.camadas).forEach(([k, n]) => { const c = el(`<button class="chip on cam">${ic('layers', 14)} ${esc(n)}</button>`); c.onclick = () => { c.classList.toggle('on'); v.camada(k, c.classList.contains('on')); }; cs.append(c); });
     const tudo = el(`<button class="chip">${ic('eye', 14)} Mostrar tudo</button>`); tudo.onclick = () => { v.mostrarTudo(); bar.querySelectorAll('.cam').forEach(b => b.classList.add('on')); }; cs.append(tudo);
-    bar.append(cs); return bar;
+    bar.append(vs, cs); return bar;
   }
-  function atlas3d() {
-    $app.append(el(`<div><h1>Atlas 3D do joelho</h1><p class="sub">Joelho direito, modelo esquemático. Arraste para rodar, dois dedos para zoom, toque numa estrutura para a identificar.</p></div>`));
+  function atlas3dRegioes() {
+    $app.append(el(`<div><h1>Atlas 3D</h1><p class="sub">Ossos e músculos reais (BodyParts3D) com ligamentos, meniscos e lábrum desenhados sobre eles. Lado direito.</p></div>`));
+    Object.entries(A3.REGIOES).forEach(([k, R]) => {
+      const st = (P.a3d && P.a3d[k]) || null;
+      const c = el(`<button class="modo largo"><span class="ic">${ic('box', 24)}</span><b>${esc(R.nome)}</b><small>${R.E.length} estruturas · ${R.CASOS.length} casos de localização${st ? ` · melhor quiz ${st.melhor}/10` : ''}</small></button>`);
+      c.onclick = () => ir(atlas3d, k); $app.append(c);
+    });
+    const b = el(`<button class="btn">${ic('target', 18)} Quiz 3D misto (10 casos das três regiões)</button>`); b.onclick = () => ir(quiz3d, null); $app.append(b);
+  }
+  function atlas3d(reg) {
+    const R = A3.REGIOES[reg];
+    $app.append(el(`<div><h1>Atlas 3D · ${esc(R.nome)}</h1><p class="sub">Arraste para rodar, dois dedos para zoom, toque numa estrutura para a identificar.</p></div>`));
     const caixa = el('<div class="a3d"></div>'), info = el('<div class="cartao a3d-info"></div>');
     $app.append(caixa);
-    let v = null;
-    const mostrar = (id) => {
+    a3Viewer(caixa, reg, { aoTocar: (id) => mostrar(id) }, (v) => {
+      const leg = el(`<button class="chip">${ic('book', 14)} Legendas</button>`);
+      leg.onclick = () => { leg.classList.toggle('on'); v.legendas(leg.classList.contains('on')); };
+      const bar = a3Barra(v, reg); bar.lastElementChild.append(leg);
+      caixa.after(bar, info); mostrar(null);
+      const b = el(`<button class="btn">${ic('target', 18)} Quiz 3D · ${esc(R.nome)} (10)</button>`); b.onclick = () => ir(quiz3d, reg); info.after(b);
+    });
+    function mostrar(id) {
+      const v = window.__a3d; if (!v) return;
       v.selecionar(id);
-      if (!id) { info.innerHTML = `<p class="fonte" style="margin:0">${ic('info', 14)} Toque numa estrutura. Use as camadas para “dissecar”: desligue os ossos e os tendões para ver os cruzados e os meniscos.</p>`; return; }
-      const e = a3Est(id), rel = a3Questoes(e), t = e.tec && tecPorId[e.tec];
-      info.innerHTML = `<div class="meta"><span class="tag">${esc(A3.CAMADAS[e.camada])}</span></div><h3 style="margin:4px 0 6px">${esc(e.nome)}</h3>
+      if (!id) { info.innerHTML = `<p class="fonte" style="margin:0">${ic('info', 14)} Toque numa estrutura. Use as camadas para “dissecar”: desligue os ossos ou os músculos para ver as estruturas profundas.</p>`; return; }
+      const e = a3Est(reg, id), rel = a3Questoes(reg, e), t = e.tec && tecPorId[e.tec];
+      info.innerHTML = `<div class="meta"><span class="tag">${esc(R.camadas[e.camada])}</span>${e.esq ? '<span class="tag">esquemático</span>' : ''}</div><h3 style="margin:4px 0 6px">${esc(e.nome)}</h3>
         <p><b>Anatomia e função:</b> ${esc(e.desc)}</p><p><b>Lesão / mecanismo:</b> ${esc(e.lesao)}</p>
         <div class="chips mini"><button class="chip" data-a="o">${ic('eye-off', 14)} Ocultar</button><button class="chip" data-a="i">${ic('target', 14)} Isolar</button>
         ${t ? `<button class="chip" data-a="t">${ic('clapperboard', 14)} ${esc(t.nome)}</button>` : ''}</div>`;
@@ -458,59 +476,62 @@
       info.querySelector('[data-a=i]').onclick = () => v.isolar(id);
       if (t) info.querySelector('[data-a=t]').onclick = () => ir(tecnica, t.id);
       if (rel.length) { const b = el(`<button class="btn sec">Praticar ${Math.min(20, rel.length)} questões sobre esta estrutura</button>`); b.onclick = () => ir(quiz, baralhar(rel).slice(0, 20), { titulo: e.nome }); info.append(b); }
-    };
-    v = a3Viewer(caixa, { aoTocar: (id) => mostrar(id) });
-    if (!v) return;
-    const leg = el(`<button class="chip">${ic('book', 14)} Legendas</button>`);
-    leg.onclick = () => { leg.classList.toggle('on'); v.legendas(leg.classList.contains('on')); };
-    const bar = a3Barra(v); bar.lastElementChild.append(leg);
-    $app.append(bar, info);
-    mostrar(null);
-    const b = el(`<button class="btn">${ic('target', 18)} Quiz 3D: localizar estruturas (10)</button>`); b.onclick = () => ir(quiz3d); $app.append(b);
+    }
   }
-  function quiz3d() {
-    const casos = baralhar(A3.CASOS).slice(0, 7).map(c => ({ ...c }));
-    const usados = new Set(casos.map(c => c.alvo));
-    baralhar(A3.ESTRUTURAS.filter(e => !usados.has(e.id))).slice(0, 3).forEach(e => casos.push({ p: `Localize no modelo: ${e.nome}.`, alvo: e.id }));
-    const lista = baralhar(casos);
-    let i = 0, certas = 0, respondido = false;
+  function quiz3d(reg) {
+    // reg = null → misto: 10 casos de todas as regiões, mudando o modelo quando necessário
+    const regs = reg ? [reg] : Object.keys(A3.REGIOES);
+    let lista;
+    if (reg) {
+      const R = A3.REGIOES[reg], casos = baralhar(R.CASOS).slice(0, 7).map(c => ({ ...c, reg }));
+      const usados = new Set(casos.map(c => c.alvo));
+      baralhar(R.E.filter(e => !usados.has(e.id))).slice(0, 3).forEach(e => casos.push({ p: `Localize no modelo: ${e.nome}.`, alvo: e.id, reg }));
+      lista = baralhar(casos);
+    } else lista = baralhar(regs.flatMap(k => A3.REGIOES[k].CASOS.map(c => ({ ...c, reg: k })))).slice(0, 10).sort((a, b) => regs.indexOf(a.reg) - regs.indexOf(b.reg));
+    let i = 0, certas = 0, respondido = false, v = null, regAtual = null;
     const topo = el(`<div><div class="sub"><span>Quiz 3D · <b id="q3n"></b></span></div><div class="barra"><i id="q3b"></i></div><div class="caso" id="q3p"></div></div>`);
-    const caixa = el('<div class="a3d"></div>'), fb = el('<div></div>');
-    $app.append(topo, caixa);
-    const v = a3Viewer(caixa, { aoTocar: (id) => responder(id) });
-    if (!v) return;
-    $app.append(a3Barra(v), fb);
+    const caixa = el('<div class="a3d"></div>'), barra = el('<div></div>'), fb = el('<div></div>');
+    $app.append(topo, caixa, barra, fb);
     function mostrarQ() {
-      respondido = false; v.limparMarcas(); v.selecionar(null); fb.innerHTML = '';
-      topo.querySelector('#q3n').textContent = `${i + 1}/${lista.length}`; topo.querySelector('#q3b').style.width = (100 * i / lista.length) + '%';
-      topo.querySelector('#q3p').textContent = lista[i].p;
-      fb.append(el(`<p class="fonte">${ic('info', 14)} Toque na estrutura no modelo. Estruturas profundas (cruzados, meniscos): rode o modelo ou desligue camadas.</p>`));
+      const c = lista[i];
+      respondido = false; fb.innerHTML = '';
+      topo.querySelector('#q3n').textContent = `${A3.REGIOES[c.reg].nome} · ${i + 1}/${lista.length}`; topo.querySelector('#q3b').style.width = (100 * i / lista.length) + '%';
+      topo.querySelector('#q3p').textContent = c.p;
+      fb.append(el(`<p class="fonte">${ic('info', 14)} Toque na estrutura no modelo. Estruturas profundas: rode o modelo ou desligue camadas.</p>`));
+      if (c.reg !== regAtual) {
+        if (v) { v.destruir(); v = null; }
+        regAtual = c.reg; barra.innerHTML = '';
+        a3Viewer(caixa, c.reg, { aoTocar: (id) => responder(id) }, (nv) => { v = nv; barra.append(a3Barra(v, c.reg)); });
+      } else { v.limparMarcas(); v.selecionar(null); v.mostrarTudo(); }
     }
     function responder(id) {
       if (respondido || !id) return;
-      const c = lista[i], ok = id === c.alvo, e = a3Est(c.alvo);
+      const c = lista[i], ok = id === c.alvo, e = a3Est(c.reg, c.alvo);
       respondido = true; if (ok) certas++;
       v.marcar(c.alvo, 'ok'); if (!ok) v.marcar(id, 'ko');
       fb.innerHTML = '';
-      const f = el(`<div class="feedback ${ok ? 'ok' : 'ko'}"><h3>${ic(ok ? 'circle-check' : 'circle-x', 20)} ${ok ? 'Correto!' : `Incorreto — tocou em: ${esc(a3Est(id).nome)}`}</h3>
+      const f = el(`<div class="feedback ${ok ? 'ok' : 'ko'}"><h3>${ic(ok ? 'circle-check' : 'circle-x', 20)} ${ok ? 'Correto!' : `Incorreto — tocou em: ${esc(a3Est(c.reg, id).nome)}`}</h3>
         <p><b>${esc(e.nome)}.</b> ${esc(e.desc)}</p><p><b>Mecanismo:</b> ${esc(e.lesao)}</p></div>`);
       if (!ok) { const vr = el(`<button class="btn sec">${ic('target', 18)} Ver a resposta isolada</button>`); vr.onclick = () => { v.isolar(c.alvo); v.selecionar(c.alvo); }; f.append(vr); }
       const prox = el(`<button class="btn">${i + 1 < lista.length ? `Seguinte ${ic('chevron-right', 18)}` : 'Ver resultado'}</button>`);
-      prox.onclick = () => { i++; v.mostrarTudo(); if (i < lista.length) { mostrarQ(); window.scrollTo(0, 0); } else fimQ(); };
+      prox.onclick = () => { i++; if (i < lista.length) { mostrarQ(); window.scrollTo(0, 0); } else fimQ(); };
       f.append(prox); fb.append(f); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
     function fimQ() {
-      P.a3d = P.a3d || { sessoes: 0, melhor: 0 }; P.a3d.sessoes++; P.a3d.melhor = Math.max(P.a3d.melhor, certas); guardar();
+      const k = reg || 'misto';
+      P.a3d = (P.a3d && typeof P.a3d.sessoes !== 'number') ? P.a3d : {};
+      const s = P.a3d[k] || (P.a3d[k] = { sessoes: 0, melhor: 0 }); s.sessoes++; s.melhor = Math.max(s.melhor, certas); guardar();
       pilha.pop();
       ir(() => {
         const pct = Math.round(100 * certas / lista.length), cor = pct >= 75 ? 'var(--certo)' : pct >= 50 ? 'var(--ouro)' : 'var(--errado)';
-        $app.append(el(`<section class="cartao resultado"><h1>Quiz 3D</h1><div class="anel" style="background:conic-gradient(${cor} ${pct * 3.6}deg,var(--linha) 0)"><div class="anel-in">${pct}%</div></div>
-          <p><b>${certas}/${lista.length}</b> estruturas localizadas · melhor resultado ${P.a3d.melhor}/${lista.length}</p></section>`));
-        const r = el(`<button class="btn">${ic('rotate-ccw', 18)} Novo quiz 3D</button>`); r.onclick = () => { pilha.pop(); ir(quiz3d); };
+        $app.append(el(`<section class="cartao resultado"><h1>Quiz 3D${reg ? ' · ' + esc(A3.REGIOES[reg].nome) : ' misto'}</h1><div class="anel" style="background:conic-gradient(${cor} ${pct * 3.6}deg,var(--linha) 0)"><div class="anel-in">${pct}%</div></div>
+          <p><b>${certas}/${lista.length}</b> estruturas localizadas · melhor resultado ${s.melhor}/${lista.length}</p></section>`));
+        const r = el(`<button class="btn">${ic('rotate-ccw', 18)} Novo quiz 3D</button>`); r.onclick = () => { pilha.pop(); ir(quiz3d, reg); };
         const a = el(`<button class="btn sec">Voltar ao atlas 3D</button>`); a.onclick = () => { pilha.pop(); render(); };
         $app.append(r, a);
       });
     }
+    pararTimer = () => v && v.destruir();
     mostrarQ();
   }
 
@@ -523,7 +544,7 @@
         <li>Iriarte Posse Í, Pedret Carballido C. <i>Ecografía Musculoesquelética. Exploración anatómica y patológica</i>.</li>
         <li>Consensos: PEACE & LOVE (2020); Concussão — Amesterdão 2022; IOC REDs (2023); Doha (2015); Warwick (2016); BAMIC (2014); entorse do tornozelo (2018); ECG do atleta (2017); ESC (2020); ACSM golpe de calor (2023); OMS (2020); NICE NG59.</li>
       </ul>
-      <p class="fonte">As imagens ecográficas são esquemas didáticos desenhados por código, não imagens reais de doentes. Ícones: Lucide (licença ISC). Gráficos 3D: three.js r158 (licença MIT); o modelo do joelho é um esquema simplificado desenhado por código. Valores de Sn/Sp aproximados. Ferramenta educativa — não substitui o juízo clínico.</p>
+      <p class="fonte">As imagens ecográficas são esquemas didáticos desenhados por código, não imagens reais de doentes. Ícones: Lucide (licença ISC). Gráficos 3D: three.js r158 (licença MIT). Ossos e músculos do Atlas 3D derivados de BodyParts3D, © 2008 Life Science Integrated Database Center, licença CC BY-SA 2.1 Japão (recortados e simplificados); ligamentos, meniscos e lábrum são esquemas desenhados por código. Valores de Sn/Sp aproximados. Ferramenta educativa — não substitui o juízo clínico.</p>
     </section>`));
   }
 

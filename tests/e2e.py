@@ -10,10 +10,16 @@ async def main():
         for modo in ['Quiz rápido', 'Ecografia', 'Atlas de técnicas', 'Clase Taller', 'Casos clínicos']:
             await pg.click('#btnInicio'); await pg.click(f'text={modo}'); await pg.wait_for_timeout(400)
             if await pg.locator('.opcao').count(): await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)
-        # Atlas 3D: abrir, tocar no modelo, mudar camadas/vistas e fazer uma questão do quiz 3D
-        await pg.click('#btnInicio'); await pg.click('text=Atlas 3D do joelho'); await pg.wait_for_selector('.a3d canvas')
-        await pg.click('.a3d canvas'); await pg.click('text=Ossos'); await pg.click('text=Planalto'); await pg.click('text=Legendas'); await pg.wait_for_timeout(200)
+        # Atlas 3D: cada região abre, aceita toques, camadas e vistas; o toque na âncora de uma estrutura seleciona-a
+        for reg, alvo in [('Joelho', 'lcm'), ('Ombro', 'deltoide'), ('Tornozelo e pé', 'calcaneo')]:
+            await pg.click('#btnInicio'); await pg.click('text=Atlas 3D'); await pg.click(f'.modo:has-text("{reg}")'); await pg.wait_for_selector('.a3d canvas')
+            await pg.click('.chip:has-text("Ossos")'); await pg.click('.chip:has-text("Ossos")'); await pg.click('.chip:has-text("Posterior")'); await pg.click('text=Legendas')
+            await pg.click('.chip:has-text("Anterior")'); await pg.click('.chip:has-text("Lateral")')
+            await pg.wait_for_timeout(150); x, y = await pg.evaluate(f"window.__a3d.pontoDe('{alvo}')")
+            hit = await pg.evaluate(f"window.__a3d.escolherEm({x},{y})")
+            if hit is None: errs.append(f'toque em {alvo} ({reg}) não encontrou nenhuma estrutura')
         await pg.click('text=Quiz 3D'); await pg.wait_for_selector('.a3d canvas'); await pg.click('.a3d canvas', position={'x': 200, 'y': 230}); await pg.wait_for_timeout(300)
+        await pg.click('#btnInicio'); await pg.click('text=Atlas 3D'); await pg.click('text=Quiz 3D misto'); await pg.wait_for_selector('.a3d canvas')
         await pg.click('#btnInicio'); await pg.click('#bDes'); await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)
         await b.close()
         if errs: print('✘ erros JS:', errs); sys.exit(1)

@@ -123,7 +123,7 @@
       ['dna', 'Por estrutura', 'Ligamento, tendão, músculo…', () => ir(filtro, 'estrutura')],
       ['list-checks', 'Por tipo', 'Exame, mecanismo, tratamento…', () => ir(filtro, 'tipo')],
       ['clapperboard', 'Atlas de técnicas', 'Testes de exame animados', () => ir(atlas)],
-      ['box', 'Atlas 3D', 'Joelho, ombro e tornozelo: rodar, dissecar e localizar', () => ir(atlas3dRegioes)],
+      ['box', 'Atlas 3D', '9 regiões: membros, anca e coluna — rodar, dissecar e localizar', () => ir(atlas3dRegioes)],
       ['timer', 'Exame simulado', '30 questões · 30 minutos', () => ir(quiz, baralhar(Q).slice(0, 30), { titulo: 'Exame simulado', tempo: 30 * 60 })],
       ['rotate-ccw', 'Rever erros', s.erros.length ? `${s.erros.length} questões falhadas` : 'Sem erros pendentes', () => ir(quiz, baralhar(s.erros.map(id => qPorId[id])).slice(0, 30), { titulo: 'Revisão de erros' })],
       ['bell', 'Lembretes', P.lembrete.on ? `Diário às ${P.lembrete.h}` : 'Notificação diária', () => ir(lembretes)],
@@ -443,13 +443,13 @@
     bar.append(vs, cs); return bar;
   }
   function atlas3dRegioes() {
-    $app.append(el(`<div><h1>Atlas 3D</h1><p class="sub">Ossos e músculos reais (BodyParts3D) com ligamentos, meniscos e lábrum desenhados sobre eles. Lado direito.</p></div>`));
+    $app.append(el(`<div><h1>Atlas 3D</h1><p class="sub">Ossos, discos e músculos reais (BodyParts3D) com ligamentos, meniscos, lábruns e nervos desenhados sobre eles. Membros do lado direito.</p></div>`));
     Object.entries(A3.REGIOES).forEach(([k, R]) => {
       const st = (P.a3d && P.a3d[k]) || null;
       const c = el(`<button class="modo largo"><span class="ic">${ic('box', 24)}</span><b>${esc(R.nome)}</b><small>${R.E.length} estruturas · ${R.CASOS.length} casos de localização${st ? ` · melhor quiz ${st.melhor}/10` : ''}</small></button>`);
       c.onclick = () => ir(atlas3d, k); $app.append(c);
     });
-    const b = el(`<button class="btn">${ic('target', 18)} Quiz 3D misto (10 casos das três regiões)</button>`); b.onclick = () => ir(quiz3d, null); $app.append(b);
+    const b = el(`<button class="btn">${ic('target', 18)} Quiz 3D misto (10 casos de todas as regiões)</button>`); b.onclick = () => ir(quiz3d, null); $app.append(b);
   }
   function atlas3d(reg) {
     const R = A3.REGIOES[reg];
@@ -544,7 +544,7 @@
         <li>Iriarte Posse Í, Pedret Carballido C. <i>Ecografía Musculoesquelética. Exploración anatómica y patológica</i>.</li>
         <li>Consensos: PEACE & LOVE (2020); Concussão — Amesterdão 2022; IOC REDs (2023); Doha (2015); Warwick (2016); BAMIC (2014); entorse do tornozelo (2018); ECG do atleta (2017); ESC (2020); ACSM golpe de calor (2023); OMS (2020); NICE NG59.</li>
       </ul>
-      <p class="fonte">As imagens ecográficas são esquemas didáticos desenhados por código, não imagens reais de doentes. Ícones: Lucide (licença ISC). Gráficos 3D: three.js r158 (licença MIT). Ossos e músculos do Atlas 3D derivados de BodyParts3D, © 2008 Life Science Integrated Database Center, licença CC BY-SA 2.1 Japão (recortados e simplificados); ligamentos, meniscos e lábrum são esquemas desenhados por código. Valores de Sn/Sp aproximados. Ferramenta educativa — não substitui o juízo clínico.</p>
+      <p class="fonte">As imagens ecográficas são esquemas didáticos desenhados por código, não imagens reais de doentes. Ícones: Lucide (licença ISC). Gráficos 3D: three.js r158 (licença MIT). Ossos e músculos do Atlas 3D derivados de BodyParts3D, © 2008 Life Science Integrated Database Center, licença CC BY-SA 2.1 Japão (recortados e simplificados); ligamentos, meniscos, lábruns, nervos e TFCC são esquemas desenhados por código. Valores de Sn/Sp aproximados. Ferramenta educativa — não substitui o juízo clínico.</p>
     </section>`));
   }
 

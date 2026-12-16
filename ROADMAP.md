@@ -1,7 +1,7 @@
 # Plano de melhorias (prioridade de cima para baixo)
 
 ## Próximas
-- [ ] **Atlas 3D — fase 3**: anca/virilha, cotovelo e punho (BodyParts3D); animação de mecanismos de lesão (pivot-shift, valgo, inversão); plano da sonda ecográfica sobre o modelo ao lado da imagem eco.
+- [ ] **Atlas 3D — fase 4**: animação de mecanismos de lesão (pivot-shift, valgo, inversão); plano da sonda ecográfica sobre o modelo ao lado da imagem eco; raízes nervosas lombares/cervicais e pars interarticularis isolada; legendas ancoradas no contorno das estruturas em anel (lábrum, anular).
 - [ ] Atlas 3D: substituir os ligamentos esquemáticos por malhas reais se surgir uma fonte aberta com ligamentos (o BodyParts3D não os inclui; os modelos do Z-Anatomy não estão no repositório público).
 - [ ] Atlas 3D: mais casos de localização (canto posterolateral, raízes meniscais, plica, gordura de Hoffa) e ligação de cada questão de joelho a uma estrutura 3D (`estrutura3d`).
 - [ ] **Meu atlas**: o utilizador importa/fotografa as suas próprias imagens ecográficas (guardadas só no telemóvel, IndexedDB), marca normal/patológico + estrutura + diagnóstico, e a app gera questões com elas. Aviso de anonimização.
@@ -19,6 +19,7 @@
 - (vazio)
 
 ## Feito
+- v1.5.0 — Atlas 3D completo: + anca/virilha, coxa, cotovelo, punho/mão, coluna lombar e cervical (125 novas estruturas, 82 casos).
 - v1.4.0 — Atlas 3D com ossos/músculos reais (BodyParts3D): joelho, ombro, tornozelo e pé; quiz 3D por região e misto.
 - v1.3.0 — Atlas 3D do joelho (18 estruturas, camadas, vistas) e Quiz 3D de localização.
 - v1.2.0 — versão para computador (Windows, Mac, Linux) com lembrete na bandeja.

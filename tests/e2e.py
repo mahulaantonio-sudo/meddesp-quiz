@@ -11,10 +11,12 @@ async def main():
             await pg.click('#btnInicio'); await pg.click(f'text={modo}'); await pg.wait_for_timeout(400)
             if await pg.locator('.opcao').count(): await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)
         # Atlas 3D: cada região abre, aceita toques, camadas e vistas; o toque na âncora de uma estrutura seleciona-a
-        for reg, alvo in [('Joelho', 'lcm'), ('Ombro', 'deltoide'), ('Tornozelo e pé', 'calcaneo')]:
+        for reg, alvo in [('Joelho', 'lcm'), ('Ombro', 'deltoide'), ('Tornozelo e pé', 'calcaneo'), ('Anca e virilha', 'gluteo_medio'), ('Coxa', 'vasto_lateral'),
+                          ('Cotovelo', 'braquiorradial'), ('Punho e mão', 'mc5'), ('Coluna lombar', 'eretores'), ('Coluna cervical', 'trapezio')]:
             await pg.click('#btnInicio'); await pg.click('text=Atlas 3D'); await pg.click(f'.modo:has-text("{reg}")'); await pg.wait_for_selector('.a3d canvas')
-            await pg.click('.chip:has-text("Ossos")'); await pg.click('.chip:has-text("Ossos")'); await pg.click('.chip:has-text("Posterior")'); await pg.click('text=Legendas')
-            await pg.click('.chip:has-text("Anterior")'); await pg.click('.chip:has-text("Lateral")')
+            vistas = pg.locator('.a3d-barra .chips >> nth=0').locator('.chip')
+            await pg.click('.chip:has-text("Ossos")'); await pg.click('.chip:has-text("Ossos")'); await vistas.nth(1).click(); await pg.click('text=Legendas')
+            await vistas.nth(0).click(); await vistas.nth(2).click()
             await pg.wait_for_timeout(150); x, y = await pg.evaluate(f"window.__a3d.pontoDe('{alvo}')")
             hit = await pg.evaluate(f"window.__a3d.escolherEm({x},{y})")
             if hit is None: errs.append(f'toque em {alvo} ({reg}) não encontrou nenhuma estrutura')

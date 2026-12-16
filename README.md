@@ -17,7 +17,7 @@ Aplicação Android (APK) de quiz para estudantes universitários e internos de 
   exame objetivo · mecanismo de lesão · diagnóstico · tratamento · atualizações & guidelines · casos clínicos
 - **Mecanismo de lesão em cada questão**: o mecanismo específico do caso + o mecanismo agudo e de sobrecarga da estrutura afetada (osso, ligamento, tendão, músculo, menisco, labrum, nervo…)
 - **Atlas com 19 técnicas de exame objetivo animadas** (Lachman, gaveta anterior, McMurray, Thessaly, stress em valgo, Thompson, gaveta do tornozelo, squeeze test, regras de Ottawa, Neer, Hawkins-Kennedy, Jobe, apreensão, Spurling, Lasègue/SLR, FABER, FADIR, Phalen, Finkelstein). Cada uma traz posição, execução, critério de positividade, Sn/Sp e uma pérola clínica
-- **Atlas 3D (joelho, ombro, tornozelo e pé)**: ossos e músculos reais derivados do BodyParts3D (© 2008 DBCLS, CC BY-SA 2.1 JP — ver `LICENSE-BodyParts3D.txt`) com ligamentos, meniscos e lábrum esquemáticos; camadas, vistas, legendas e Quiz 3D de localização com casos clínicos
+- **Atlas 3D com 9 regiões (joelho, ombro, tornozelo e pé, anca e virilha, coxa, cotovelo, punho e mão, coluna lombar, coluna cervical)**: ossos, discos e músculos reais derivados do BodyParts3D (© 2008 DBCLS, CC BY-SA 2.1 JP — ver `LICENSE-BodyParts3D.txt`) com ligamentos, meniscos, lábruns, nervos e TFCC esquemáticos; camadas, vistas, legendas e Quiz 3D de localização com casos clínicos
 - Modos: quiz rápido, casos clínicos, filtros, exame simulado com tempo (30 questões em 30 min), revisão de erros
 - O progresso fica guardado no telemóvel e a aplicação funciona offline
 

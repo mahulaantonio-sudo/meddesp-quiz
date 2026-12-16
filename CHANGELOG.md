@@ -1,5 +1,16 @@
 # Registo de alterações
 
+## v1.5.0 — 2026-12-16
+- **Atlas 3D completo**: 6 novas regiões no mesmo formato das primeiras (ossos/músculos reais do BodyParts3D, camadas, vistas, legendas, quiz de localização)
+- **Anca e virilha** (22 estruturas, 15 casos): acetábulo, EIAS, púbis/sínfise, tuberosidade isquiática, sacro, cabeça/colo do fémur, grande trocânter, lábrum, ligamento inguinal, iliopsoas, adutores, glúteos, piriforme…
+- **Coxa** (17 estruturas, 12 casos): quadricípite (4 ventres), isquiotibiais (4), adutores (4), sartório e BIT, com cores por grupo
+- **Cotovelo** (22 estruturas, 14 casos): epicôndilos, olecrânio, cabeça do rádio, LCU, complexo lateral, ligamento anular, nervo cubital, ECRB, massa flexora-pronadora, bicípite distal…
+- **Punho e mão** (31 estruturas, 16 casos): todos os ossos do carpo, metacarpos e falanges, retináculo dos flexores, TFCC, escafossemilunar, LCU do polegar, nervo mediano, De Quervain, ECU, polias…
+- **Coluna lombar** (12 estruturas, 12 casos): L1–L5, sacro, discos L4-L5 e L5-S1, sacroilíaca, multífido, eretores, quadrado lombar, psoas
+- **Coluna cervical** (21 estruturas, 13 casos): occipital, atlas, áxis/odontoide, C3–C7, discos C5-C6 e C6-C7, ligamento transverso, 1.ª costela, ECM, trapézio, escalenos, longo do pescoço…
+- Ligação das estruturas às técnicas animadas (FADIR, FABER, Lasègue, Spurling, Phalen, Finkelstein) e às questões da mesma região
+- Quiz 3D misto passa a sortear casos das 9 regiões
+
 ## v1.4.0 — 2026-12-16
 - **Atlas 3D com anatomia real**: ossos e músculos derivados do BodyParts3D (CC BY-SA 2.1 JP), recortados e simplificados; modelos carregados só quando se abre cada região
 - Ligamentos, meniscos e lábrum (ausentes no BodyParts3D) redesenhados e ajustados às superfícies dos ossos reais (assinalados como “esquemático”)

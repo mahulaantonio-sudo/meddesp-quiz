@@ -621,6 +621,9 @@
     { id: 'l5', nome: 'Vértebra L5 (pars interarticularis)', camada: 'ossos', tec: 'slr', kw: ['L5', 'espondilólise', 'pars', 'espondilolistese'],
       desc: 'A pars interarticularis, entre as apófises articulares, sofre o maior stress em extensão com rotação.',
       lesao: 'Espondilólise (fratura de stress da pars, sobretudo L5) em adolescentes de ginástica, críquete, dança e futebol: dor em extensão (teste de extensão unipodal); RM sem contraste ou TC.' },
+    { id: 'pars', nome: 'Pars interarticularis de L5', camada: 'ossos', kw: ['pars interarticularis', 'espondilólise', 'Scottie'],
+      desc: 'Istmo ósseo da lâmina entre as apófises articulares superior e inferior; na radiografia oblíqua corresponde ao “pescoço do cão escocês”.',
+      lesao: 'Espondilólise: fratura de stress por extensão e rotação repetidas (ginástica, críquete — bowlers rápidos, dança, futebol). Bilateral → pode evoluir para espondilolistese ístmica L5-S1. Tratamento: repouso relativo da extensão e reabilitação; RM (edema) para estadiar.' },
     { id: 'sacro', nome: 'Sacro', camada: 'ossos', kw: ['sacro', 'sacroilíaca'],
       desc: 'Base da coluna; o promontório e a plataforma S1 recebem o disco L5-S1.',
       lesao: 'Espondilolistese ístmica L5-S1 (L5 desliza para a frente sobre S1); fratura de stress do sacro em corredoras.' },
@@ -647,10 +650,23 @@
       lesao: 'Dor lombar lateral com inclinação; sobrecarga em assimetrias da marcha.' },
     { id: 'psoas', nome: 'Psoas maior', camada: 'musculos', kw: ['psoas'],
       desc: 'Dos corpos e processos transversos lombares ao pequeno trocânter; o plexo lombar atravessa-o.',
-      lesao: 'Encurtamento associado a hiperlordose; abcesso do psoas (diagnóstico diferencial de dor lombar com febre e flexão antálgica da anca).' }
+      lesao: 'Encurtamento associado a hiperlordose; abcesso do psoas (diagnóstico diferencial de dor lombar com febre e flexão antálgica da anca).' },
+    { id: 'raiz_l4', nome: 'Raiz nervosa L4', camada: 'nervos', esq: 1, kw: ['raiz L4', 'L4', 'reflexo rotuliano'],
+      desc: 'Sai pelo foramen L4-L5. Dermátomo: face anterior da perna e bordo medial do pé; miótomo: tibial anterior/quadricípite; reflexo rotuliano.',
+      lesao: 'Comprimida por hérnia foraminal/extraforaminal L4-L5 ou por hérnia posterolateral L3-L4: dor anteromedial da perna, fraqueza da extensão do joelho e da dorsiflexão, reflexo rotuliano diminuído.' },
+    { id: 'raiz_l5', nome: 'Raiz nervosa L5', camada: 'nervos', esq: 1, tec: 'slr', kw: ['raiz L5', 'L5', 'extensor longo do hálux'],
+      desc: 'Atravessa o recesso lateral ao nível do disco L4-L5 e sai pelo foramen L5-S1. Dermátomo: face lateral da perna e dorso do pé até ao hálux; miótomo: extensor longo do hálux, glúteo médio.',
+      lesao: 'Radiculopatia L5 (hérnia posterolateral L4-L5): fraqueza do extensor do hálux e da dorsiflexão (marcha em steppage nos casos graves), sem reflexo típico afetado; Lasègue positivo.' },
+    { id: 'raiz_s1', nome: 'Raiz nervosa S1', camada: 'nervos', esq: 1, tec: 'slr', kw: ['raiz S1', 'S1', 'aquiliano'],
+      desc: 'Atravessa o recesso lateral ao nível do disco L5-S1 e sai pelo 1.º foramen sagrado. Dermátomo: planta e bordo lateral do pé; miótomo: tricípite sural, peroniais; reflexo aquiliano.',
+      lesao: 'Radiculopatia S1 (hérnia posterolateral L5-S1): dor posterior da coxa e perna até à planta, fraqueza para andar em pontas dos pés, reflexo aquiliano diminuído/abolido.' }
   ];
   const CASOS_LOMBAR = [
     { p: 'Ginasta de 14 anos com dor lombar baixa em extensão, pior no teste de extensão unipodal; a RM mostra edema da pars. Toque na vértebra mais frequentemente afetada.', alvo: 'l5' },
+    { p: 'Bowler rápido de críquete, 16 anos, com dor lombar unilateral em extensão e rotação; a TC mostra traço de fratura no “pescoço do cão escocês”. Toque na estrutura fraturada.', alvo: 'pars' },
+    { p: 'Hérnia posterolateral L4-L5 com fraqueza do extensor longo do hálux e parestesias do dorso do pé. Toque na raiz comprimida.', alvo: 'raiz_l5' },
+    { p: 'Reflexo aquiliano abolido, dor até à planta do pé e dificuldade em andar em pontas. Toque na raiz afetada.', alvo: 'raiz_s1' },
+    { p: 'Hérnia foraminal L4-L5 com dor anteromedial da perna e reflexo rotuliano diminuído. Toque na raiz que sai por esse foramen.', alvo: 'raiz_l4' },
     { p: 'Carpinteiro de 38 anos com ciática até ao dorso do pé e fraqueza da extensão do hálux; Lasègue positivo. Toque no disco mais provavelmente herniado.', alvo: 'disco_l4l5' },
     { p: 'Dor no bordo lateral do pé e reflexo aquiliano abolido após levantar peso. Toque no disco.', alvo: 'disco_l5s1' },
     { p: 'Dor na face anterior da coxa, reflexo rotuliano diminuído e teste do nervo femoral positivo. Toque nos discos implicados.', alvo: 'discos' },
@@ -728,7 +744,16 @@
       lesao: 'Dor no ângulo superomedial da escápula e rigidez cervical (“torcicolo” do elevador).' },
     { id: 'longo_pescoco', nome: 'Longo do pescoço', camada: 'musculos', kw: ['longo do pescoço', 'flexores profundos', 'craniocervical'],
       desc: 'Flexor profundo pré-vertebral; com o longo da cabeça estabiliza a lordose.',
-      lesao: 'Défice de ativação na cervicalgia e após whiplash; treino com o teste de flexão craniocervical (biofeedback de pressão).' }
+      lesao: 'Défice de ativação na cervicalgia e após whiplash; treino com o teste de flexão craniocervical (biofeedback de pressão).' },
+    { id: 'raiz_c5', nome: 'Raiz nervosa C5', camada: 'nervos', esq: 1, tec: 'spurling', kw: ['raiz C5', 'C5', 'deltoide', 'stinger', 'burner'],
+      desc: 'Sai pelo foramen C4-C5 (na coluna cervical cada raiz sai acima da vértebra com o mesmo número). Dermátomo: face lateral do braço; miótomo: deltoide, bicípite; reflexo bicipital.',
+      lesao: '“Stinger/burner” (tração ou compressão do plexo/raízes C5-C6 em placagens): dor em queimadura e fraqueza transitória do ombro; radiculopatia C5 por hérnia C4-C5.' },
+    { id: 'raiz_c6', nome: 'Raiz nervosa C6', camada: 'nervos', esq: 1, tec: 'spurling', kw: ['raiz C6', 'C6', 'estilorradial'],
+      desc: 'Sai pelo foramen C5-C6. Dermátomo: face lateral do antebraço, polegar e indicador; miótomo: bicípite, extensores radiais do punho; reflexo estilorradial.',
+      lesao: 'Radiculopatia C6 (hérnia C5-C6 ou osteófitos uncovertebrais): dor até ao polegar, fraqueza da extensão do punho; Spurling positivo.' },
+    { id: 'raiz_c7', nome: 'Raiz nervosa C7', camada: 'nervos', esq: 1, tec: 'spurling', kw: ['raiz C7', 'C7', 'tricipital'],
+      desc: 'Sai pelo foramen C6-C7. Dermátomo: dedo médio; miótomo: tricípite, flexores do punho, extensores dos dedos; reflexo tricipital.',
+      lesao: 'A radiculopatia cervical mais frequente (hérnia C6-C7): fraqueza do tricípite, reflexo tricipital diminuído, alívio com a mão sobre a cabeça.' }
   ];
   const CASOS_CERVICAL = [
     { p: 'Nadador de 40 anos com dor cervical irradiada ao polegar, fraqueza do bicípite e reflexo estilorradial diminuído; Spurling positivo. Toque no disco.', alvo: 'disco_c5c6' },
@@ -743,7 +768,10 @@
     { p: 'Após biópsia de um gânglio cervical, queda do ombro e escápula alada lateral (lesão do nervo acessório). Toque no músculo paralisado.', alvo: 'trapezio' },
     { p: 'Dor em choque na região occipital por compressão do nervo occipital maior no músculo que este atravessa. Toque nele.', alvo: 'semiespinhal' },
     { p: 'Após whiplash, o teste de flexão craniocervical mostra défice dos flexores profundos. Toque no músculo pré-vertebral a treinar.', alvo: 'longo_pescoco' },
-    { p: 'Fratura dos pedículos em hiperextensão (“fratura do enforcado”). Toque na vértebra.', alvo: 'axis' }
+    { p: 'Fratura dos pedículos em hiperextensão (“fratura do enforcado”). Toque na vértebra.', alvo: 'axis' },
+    { p: 'Jogador de râguebi com dor em queimadura no ombro e fraqueza transitória do deltoide após placagem (“stinger”). Toque na raiz mais envolvida.', alvo: 'raiz_c5' },
+    { p: 'Parestesias do polegar e indicador, reflexo estilorradial diminuído. Toque na raiz afetada.', alvo: 'raiz_c6' },
+    { p: 'Parestesias do dedo médio, fraqueza do tricípite e reflexo tricipital diminuído. Toque na raiz afetada.', alvo: 'raiz_c7' }
   ];
 
   /* ================= REGIÕES ================= */
@@ -843,21 +871,32 @@
     },
     lombar: {
       nome: 'Coluna lombar', modelo: 'lombar', regioesQ: ['Coluna Lombar'], alvo: [-0.6, -0.8, 0], inicio: { th: -2.4, ph: 1.4, r: 15 },
-      camadas: { ossos: 'Ossos', discos: 'Discos', musculos: 'Músculos (lado direito)' },
+      camadas: { ossos: 'Ossos', discos: 'Discos', nervos: 'Raízes nervosas', musculos: 'Músculos (lado direito)' },
       E: E_LOMBAR, CASOS: CASOS_LOMBAR,
       vistas: { anterior: { nome: 'Anterior', th: 0, ph: 1.45, r: 15 }, posterior: { nome: 'Posterior', th: Math.PI, ph: 1.45, r: 15 },
         lateral: { nome: 'Lateral (direita)', th: -Math.PI / 2, ph: 1.45, r: 15 },
-        sagital: { nome: 'Discos', th: Math.PI / 2, ph: 1.45, r: 10, ocultar: ['multifido', 'eretores', 'quadrado_lombar', 'psoas', 'iliaco'] } },
-      esquema() {}, ancoras: {}
+        sagital: { nome: 'Discos', th: Math.PI / 2, ph: 1.45, r: 10, ocultar: ['multifido', 'eretores', 'quadrado_lombar', 'psoas', 'iliaco'] },
+        scottie: { nome: 'Pars (oblíqua)', th: -2.4, ph: 1.35, r: 7, ocultar: ['multifido', 'eretores', 'quadrado_lombar', 'psoas', 'iliaco', 'raiz_l4', 'raiz_l5', 'raiz_s1'] } },
+      esquema(h) {
+        h.tubo('raiz_l4', [[-0.2, 0.37, -0.26], [-0.4, -0.03, -0.14], [-0.69, -0.34, 0.03], [-1.09, -0.86, 0.37], [-1.37, -1.43, 0.66]], 0.07);
+        h.tubo('raiz_l5', [[-0.2, -0.31, -0.31], [-0.34, -0.77, -0.23], [-0.51, -1.11, -0.2], [-0.74, -1.4, -0.09], [-1.09, -2.0, 0.29], [-1.29, -2.66, 0.49]], 0.07);
+        h.tubo('raiz_s1', [[-0.17, -1.11, -0.43], [-0.29, -1.69, -0.4], [-0.43, -2.17, -0.4], [-0.63, -2.63, -0.2], [-0.86, -3.23, 0.14]], 0.07);
+      },
+      ancoras: {}
     },
     cervical: {
       nome: 'Coluna cervical', modelo: 'cervical', regioesQ: ['Coluna Cervical'], alvo: [-0.4, 0.1, 0.2], inicio: { th: -2.3, ph: 1.4, r: 12 },
-      camadas: { ossos: 'Ossos', discos: 'Discos', ligamentos: 'Ligamentos', musculos: 'Músculos (lado direito)' },
+      camadas: { ossos: 'Ossos', discos: 'Discos', ligamentos: 'Ligamentos', nervos: 'Raízes nervosas', musculos: 'Músculos (lado direito)' },
       E: E_CERVICAL, CASOS: CASOS_CERVICAL,
       vistas: { anterior: { nome: 'Anterior', th: 0, ph: 1.45, r: 12 }, posterior: { nome: 'Posterior', th: Math.PI, ph: 1.45, r: 12 },
         lateral: { nome: 'Lateral (direita)', th: -Math.PI / 2, ph: 1.45, r: 12 },
         c1c2: { nome: 'C1–C2 (de cima)', th: 0, ph: 0.25, r: 6, ocultar: ['occipital', 'ecm', 'trapezio', 'esplenio', 'semiespinhal', 'elevador_escapula', 'escaleno_anterior', 'escaleno_medio', 'longo_pescoco'] } },
-      esquema(h) { h.tubo('lig_transverso', [[-0.42, 1.43, 0.4], [-0.2, 1.42, 0.24], [0, 1.41, 0.2], [0.2, 1.42, 0.24], [0.42, 1.43, 0.4]], 0.045); },
+      esquema(h) {
+        h.tubo('lig_transverso', [[-0.42, 1.43, 0.4], [-0.2, 1.42, 0.24], [0, 1.41, 0.2], [0.2, 1.42, 0.24], [0.42, 1.43, 0.4]], 0.045);
+        h.tubo('raiz_c5', [[-0.14, 0.06, 0.06], [-0.4, -0.09, 0.2], [-0.63, -0.17, 0.34], [-0.94, -0.43, 0.63], [-1.2, -0.8, 0.86]], 0.07);
+        h.tubo('raiz_c6', [[-0.14, -0.37, 0.0], [-0.4, -0.51, 0.14], [-0.63, -0.6, 0.29], [-0.94, -0.86, 0.57], [-1.23, -1.2, 0.8]], 0.07);
+        h.tubo('raiz_c7', [[-0.14, -0.77, -0.09], [-0.4, -0.91, 0.06], [-0.63, -1.03, 0.2], [-0.97, -1.29, 0.49], [-1.26, -1.63, 0.69]], 0.07);
+      },
       ancoras: {}
     }
   };
@@ -931,7 +970,14 @@
       meshes[e.id] = (partes[e.id] || []).map(g => { const m = new T.Mesh(g, mat); m.userData.id = e.id; cena.add(m); todos.push(m); return m; });
     });
     const ancora = {};
-    E.forEach(e => { const b = new T.Box3(); meshes[e.id].forEach(m => b.expandByObject(m)); ancora[e.id] = b.isEmpty() ? new T.Vector3() : b.getCenter(new T.Vector3()); });
+    E.forEach(e => {
+      const b = new T.Box3(); meshes[e.id].forEach(m => b.expandByObject(m));
+      const c = b.isEmpty() ? new T.Vector3() : b.getCenter(new T.Vector3());
+      // estruturas em anel/curvas (lábrum, anular, nervos) têm o centro da caixa no vazio: usar o vértice mais próximo
+      let melhor = null, d = Infinity; const v = new T.Vector3();
+      meshes[e.id].forEach(m => { const pos = m.geometry.attributes.position; for (let i = 0; i < pos.count; i += 3) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); const dd = v.distanceToSquared(c); if (dd < d) { d = dd; melhor = v.clone(); } } });
+      ancora[e.id] = melhor || c;
+    });
     Object.entries(R.ancoras || {}).forEach(([id, p]) => ancora[id] && ancora[id].set(p[0], p[1], p[2]));
     const alvo = new T.Vector3(...R.alvo);
 

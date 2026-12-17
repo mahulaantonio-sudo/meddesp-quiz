@@ -23,6 +23,12 @@ async def main():
         await pg.click('text=Quiz 3D'); await pg.wait_for_selector('.a3d canvas'); await pg.click('.a3d canvas', position={'x': 200, 'y': 230}); await pg.wait_for_timeout(300)
         await pg.click('#btnInicio'); await pg.click('text=Atlas 3D'); await pg.click('text=Quiz 3D misto'); await pg.wait_for_selector('.a3d canvas')
         await pg.click('#btnInicio'); await pg.click('#bDes'); await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)
+        # exportar/importar progresso: o código tem de voltar a dar o mesmo objeto
+        await pg.click('#btnInicio'); await pg.click('text=Exportar/importar progresso'); await pg.wait_for_selector('#txtExp')
+        cod = await pg.input_value('#txtExp')
+        ida = await pg.evaluate("(c) => JSON.stringify(window.__progresso.lerCodigo(c))", cod)
+        if not cod.startswith('MEDDESP1:') or '"r"' not in ida: errs.append('código de progresso inválido')
+        await pg.fill('#txtImp', cod); pg.once('dialog', lambda d: asyncio.ensure_future(d.accept())); await pg.click('#btnImportar'); await pg.wait_for_selector('.hero')
         await b.close()
         if errs: print('✘ erros JS:', errs); sys.exit(1)
         print('✔ teste de fumo sem erros')

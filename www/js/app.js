@@ -130,8 +130,9 @@
     ];
     modos.forEach(([i, t, dsc, fn]) => { const b = el(`<button class="modo"><span class="ic">${ic(i, 24)}</span><b>${t}</b><small>${dsc}</small></button>`); b.onclick = fn; g.append(b); });
     $app.append(g);
-    const rod = el(`<div class="rodape">Ferramenta de estudo para estudantes e internos. Não substitui o juízo clínico.<br><a href="#" id="lnkFontes">Fontes e créditos</a> · <a href="#" id="lnkReset">Repor progresso</a></div>`);
+    const rod = el(`<div class="rodape">Ferramenta de estudo para estudantes e internos. Não substitui o juízo clínico.<br><a href="#" id="lnkFontes">Fontes e créditos</a> · <a href="#" id="lnkCopia">Exportar/importar progresso</a> · <a href="#" id="lnkReset">Repor progresso</a></div>`);
     rod.querySelector('#lnkFontes').onclick = (e) => { e.preventDefault(); ir(fontes); };
+    rod.querySelector('#lnkCopia').onclick = (e) => { e.preventDefault(); ir(copiaSeguranca); };
     rod.querySelector('#lnkReset').onclick = (e) => { e.preventDefault(); if (confirm('Apagar todo o progresso guardado?')) { P.r = {}; P.dia = {}; P.taller = {}; guardar(); render(); } };
     $app.append(rod);
   }
@@ -534,6 +535,43 @@
     pararTimer = () => v && v.destruir();
     mostrarQ();
   }
+
+  /* ---------- exportar/importar progresso (para mudar de telemóvel ou de computador) ---------- */
+  const PREFIXO = 'MEDDESP1:';
+  function codigoProgresso() { return PREFIXO + btoa(unescape(encodeURIComponent(JSON.stringify(P)))); }
+  function lerCodigo(txt) {
+    let t = String(txt || '').trim().replace(/\s+/g, '');
+    if (t.startsWith(PREFIXO)) t = t.slice(PREFIXO.length);
+    const o = t.startsWith('{') ? JSON.parse(t) : JSON.parse(decodeURIComponent(escape(atob(t))));
+    if (!o || typeof o !== 'object' || typeof o.r !== 'object') throw new Error('formato');
+    return o;
+  }
+  function copiaSeguranca() {
+    const n = Object.keys(P.r).length, cod = codigoProgresso();
+    const c = el(`<section class="cartao"><h1>Exportar/importar progresso</h1>
+      <p class="sub">O progresso fica guardado só neste dispositivo. Para o levar para outro telemóvel ou para o computador, copie o código e guarde-o (por exemplo numa nota ou num e-mail para si); no outro dispositivo, cole-o em “Importar”.</p>
+      <h2>Exportar</h2><p class="fonte">${n} questões respondidas · ${Object.keys(P.dia || {}).length} dias de estudo registados</p>
+      <textarea id="txtExp" class="copia" readonly rows="5"></textarea>
+      <button class="btn" id="btnCopiar">Copiar código</button>
+      <h2>Importar</h2><p class="fonte">Substitui o progresso deste dispositivo pelo do código colado.</p>
+      <textarea id="txtImp" class="copia" rows="5" placeholder="Cole aqui o código (começa por MEDDESP1:)"></textarea>
+      <button class="btn sec" id="btnImportar">Importar progresso</button></section>`);
+    const exp = c.querySelector('#txtExp'); exp.value = cod;
+    c.querySelector('#btnCopiar').onclick = async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(cod); ok = true; } catch (e) {}
+      if (!ok) { try { exp.focus(); exp.select(); ok = document.execCommand('copy'); } catch (e) {} }
+      aviso(ok ? 'Código copiado.' : 'Selecione o texto e copie-o manualmente.');
+    };
+    c.querySelector('#btnImportar').onclick = () => {
+      let o; try { o = lerCodigo(c.querySelector('#txtImp').value); } catch (e) { aviso('Código inválido — confirme que o copiou completo.'); return; }
+      if (!confirm(`Substituir o progresso atual (${n} questões) pelo importado (${Object.keys(o.r).length} questões)?`)) return;
+      P = Object.assign({ r: {}, sessoes: 0, melhor: 0, dia: {}, lembrete: { on: false, h: '07:00' }, taller: {} }, o);
+      guardar(); aviso('Progresso importado.'); inicioLimpo();
+    };
+    $app.append(c);
+  }
+  window.__progresso = { codigoProgresso, lerCodigo }; // usado pelos testes
 
   function fontes() {
     $app.append(el(`<section class="cartao"><h1>Fontes e créditos</h1>

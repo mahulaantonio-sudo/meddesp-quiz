@@ -1,5 +1,11 @@
 # Registo de alterações
 
+## v1.6.0 — 2026-12-17
+- **Atlas 3D — coluna**: pars interarticularis de L5 isolada (com vista oblíqua “cão escocês”) e raízes nervosas esquemáticas L4, L5, S1 e C5, C6, C7, com dermátomo, miótomo e reflexo; nova camada “Raízes nervosas”
+- 7 novos casos de localização (espondilólise do bowler, radiculopatias L4/L5/S1 e C5/C6/C7, “stinger”)
+- Legendas e toques ancorados na superfície das estruturas: o lábrum, o ligamento anular, os nervos e outras estruturas em anel/curvas deixam de ter a legenda “no vazio”
+- **Exportar/importar progresso** (rodapé do início): código de texto para copiar e colar noutro telemóvel ou no computador, sem rede
+
 ## v1.5.0 — 2026-12-16
 - **Atlas 3D completo**: 6 novas regiões no mesmo formato das primeiras (ossos/músculos reais do BodyParts3D, camadas, vistas, legendas, quiz de localização)
 - **Anca e virilha** (22 estruturas, 15 casos): acetábulo, EIAS, púbis/sínfise, tuberosidade isquiática, sacro, cabeça/colo do fémur, grande trocânter, lábrum, ligamento inguinal, iliopsoas, adutores, glúteos, piriforme…

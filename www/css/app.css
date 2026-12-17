@@ -158,3 +158,4 @@ p{line-height:1.5}
 .chips.mini .chip{padding:6px 11px;font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;flex:none}
 .a3d-info p{margin:6px 0;font-size:14.5px;line-height:1.45}
 .a3d-carregar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0}
+.copia{width:100%;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--linha);border-radius:12px;padding:10px;background:var(--fundo);color:var(--texto);word-break:break-all;resize:vertical}

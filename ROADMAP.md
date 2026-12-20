@@ -1,9 +1,9 @@
 # Plano de melhorias (prioridade de cima para baixo)
 
 ## Próximas
-- [ ] **Atlas 3D — fase 4**: animação de mecanismos de lesão (pivot-shift, valgo, inversão); plano da sonda ecográfica sobre o modelo ao lado da imagem eco; mapa de dermátomos sobre o membro ao selecionar uma raiz.
+- [ ] **Atlas 3D — fase 4**: animação de mecanismos de lesão (pivot-shift, valgo, inversão); plano da sonda ecográfica sobre o modelo ao lado da imagem eco. (Mapa de dermátomos 2D feito na v1.7.0; falta acrescentar L2, L3, C8 e T1 e, um dia, pintar o dermátomo sobre um membro 3D.)
 - [ ] Atlas 3D: substituir os ligamentos esquemáticos por malhas reais se surgir uma fonte aberta com ligamentos (o BodyParts3D não os inclui; os modelos do Z-Anatomy não estão no repositório público).
-- [ ] Atlas 3D: mais casos de localização (canto posterolateral, raízes meniscais, plica, gordura de Hoffa) e ligação de cada questão de joelho a uma estrutura 3D (`estrutura3d`).
+- [ ] Atlas 3D: mais casos de localização (canto posterolateral, raízes meniscais, plica, gordura de Hoffa) (A ligação questão → estrutura 3D foi feita na v1.7.0 por palavras-chave; falta afinar casos ambíguos, p. ex. “tennis leg” no tornozelo, e acrescentar `estrutura3d` explícito onde a heurística falha.)
 - [ ] **Meu atlas**: o utilizador importa/fotografa as suas próprias imagens ecográficas (guardadas só no telemóvel, IndexedDB), marca normal/patológico + estrutura + diagnóstico, e a app gera questões com elas. Aviso de anonimização.
 - [ ] **Referências às figuras dos livros** em cada questão/imagem (ex.: “ver Iriarte & Pedret, Fig. 20-7, p. 372”) — só número de figura e página, sem copiar a imagem.
 - [ ] **Repetição espaçada** (Leitner/SM-2) para o desafio diário em vez de “últimos erros”.
@@ -18,6 +18,7 @@
 - (vazio)
 
 ## Feito
+- v1.7.0 — mapa de dermátomos ao selecionar uma raiz no Atlas 3D; botão “Ver no Atlas 3D” no feedback das questões; botões secundários legíveis no modo escuro.
 - v1.6.0 — pars interarticularis e raízes nervosas (L4–S1, C5–C7) no Atlas 3D; legendas na superfície; exportar/importar progresso.
 - v1.5.0 — Atlas 3D completo: + anca/virilha, coxa, cotovelo, punho/mão, coluna lombar e cervical (125 novas estruturas, 82 casos).
 - v1.4.0 — Atlas 3D com ossos/músculos reais (BodyParts3D): joelho, ombro, tornozelo e pé; quiz 3D por região e misto.

@@ -258,7 +258,7 @@
     { id: 'iliaco', nome: 'Osso ilíaco (asa do ílio)', camada: 'ossos', kw: ['ilíaco', 'crista ilíaca', 'hip pointer'],
       desc: 'Asa larga do osso da anca; a crista ilíaca dá inserção aos oblíquos e ao quadrado lombar e a face externa dá origem aos glúteos.',
       lesao: '“Hip pointer”: contusão da crista ilíaca por impacto direto (desportos de contacto), com dor intensa à palpação e ao tossir.' },
-    { id: 'acetabulo', nome: 'Acetábulo', camada: 'ossos', tec: 'fadir', kw: ['acetábulo', 'pincer', 'displasia', 'FAI'],
+    { id: 'acetabulo', nome: 'Acetábulo', camada: 'ossos', tec: 'fadir', kw: ['acetábulo', 'pincer', 'displasia', 'FAI', 'femoroacetabular'],
       desc: 'Cavidade hemisférica formada pelo ílio, ísquio e púbis; virada para fora, para a frente e para baixo. A cartilagem em forma de ferradura rodeia a fossa acetabular.',
       lesao: 'Morfologia “pincer” (sobrecobertura acetabular) no conflito femoroacetabular; displasia (cobertura insuficiente) causa sobrecarga do rebordo e lesão do lábrum.' },
     { id: 'eias', nome: 'Espinha ilíaca anterossuperior (EIAS)', camada: 'ossos', kw: ['EIAS', 'espinha ilíaca', 'sartório', 'avulsão'],

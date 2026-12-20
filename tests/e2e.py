@@ -20,6 +20,21 @@ async def main():
             await pg.wait_for_timeout(150); x, y = await pg.evaluate(f"window.__a3d.pontoDe('{alvo}')")
             hit = await pg.evaluate(f"window.__a3d.escolherEm({x},{y})")
             if hit is None: errs.append(f'toque em {alvo} ({reg}) não encontrou nenhuma estrutura')
+        # mapa de dermátomos ao selecionar uma raiz (lombar e cervical)
+        for reg, raiz in [('Coluna lombar', 'raiz_l5'), ('Coluna cervical', 'raiz_c6')]:
+            await pg.click('#btnInicio'); await pg.click('text=Atlas 3D'); await pg.click(f'.modo:has-text("{reg}")'); await pg.wait_for_selector('.a3d canvas')
+            await pg.evaluate(f"window.__a3dMostrar('{raiz}')")
+            if await pg.locator('.a3d-info .dm-svg').count() != 1: errs.append(f'mapa de dermátomos em falta para {raiz}')
+        # ligação questão → Atlas 3D: o botão abre o atlas com a estrutura selecionada
+        await pg.click('#btnInicio'); await pg.click('text=Quiz rápido'); await pg.wait_for_timeout(300)
+        for _ in range(9):
+            await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(150)
+            if await pg.locator('.a3link').count(): break
+            await pg.click('.feedback .btn:not(.sec)'); await pg.wait_for_timeout(150)
+        if await pg.locator('.a3link').count():
+            await pg.click('.a3link'); await pg.wait_for_selector('.a3d-info h3')
+        else: errs.append('nenhuma questão com ligação ao Atlas 3D em 9 tentativas')
+        await pg.click('#btnInicio'); await pg.click('text=Atlas 3D'); await pg.click('.modo:has-text("Joelho")'); await pg.wait_for_selector('.a3d canvas')
         await pg.click('text=Quiz 3D'); await pg.wait_for_selector('.a3d canvas'); await pg.click('.a3d canvas', position={'x': 200, 'y': 230}); await pg.wait_for_timeout(300)
         await pg.click('#btnInicio'); await pg.click('text=Atlas 3D'); await pg.click('text=Quiz 3D misto'); await pg.wait_for_selector('.a3d canvas')
         await pg.click('#btnInicio'); await pg.click('#bDes'); await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)

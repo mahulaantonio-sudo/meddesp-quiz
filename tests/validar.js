@@ -1,7 +1,7 @@
 // Validação do banco de questões (corre em Node, sem browser): node tests/validar.js
 global.window = {}; global.document = {};
 const path = require('path'), d = (f) => path.join(__dirname, '..', 'www', 'js', f);
-['icones','tecnicas','questoes','mecanismos','eco','suporte','base1','base2','base3','gerador','taller','atlas3d'].forEach(f => require(d(f + '.js')));
+['icones','tecnicas','questoes','mecanismos','eco','suporte','base1','base2','base3','gerador','taller','dermatomos','atlas3d'].forEach(f => require(d(f + '.js')));
 const Q = window.QUESTOES, ids = new Set(); let erros = 0;
 const falha = (m) => { erros++; if (erros < 30) console.error('✘', m); };
 for (const q of Q) {
@@ -31,5 +31,6 @@ for (const [rk, R] of Object.entries(A3.REGIOES)) {
   for (const e of R.E) if (!reais.has(e.id) && !esq.has(e.id)) falha(`atlas 3D ${rk}: sem geometria ${e.id}`);
   for (const id of [...reais, ...esq]) if (!ids.has(id)) falha(`atlas 3D ${rk}: geometria sem estrutura ${id}`);
 }
+for (const id of Object.keys(window.DERMATOMOS.DERM)) if (!Object.values(A3.REGIOES).some(R => R.E.some(e => e.id === id))) falha(`dermátomo sem estrutura 3D ${id}`);
 console.log(`${Q.length} questões · ${window.BASE.length} lesões · ${window.TECNICAS.length} técnicas · ${Object.keys(window.ECO.IMG).length} imagens · ${window.TALLERES.length} talleres · atlas 3D: ${Object.keys(A3.REGIOES).length} regiões, ${a3n} estruturas, ${a3c} casos`);
 if (erros) { console.error(`${erros} erro(s)`); process.exit(1); } else console.log('✔ banco de questões válido');

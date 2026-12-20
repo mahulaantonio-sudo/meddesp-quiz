@@ -1,5 +1,12 @@
 # Registo de alterações
 
+## v1.7.0 — 2026-12-20
+- **Atlas 3D — mapa de dermátomos**: ao selecionar uma raiz nervosa (L4, L5, S1, C5, C6, C7) aparece um mapa esquemático do membro (vistas anterior e posterior) com o dermátomo destacado, os vizinhos em tom suave, o ponto-chave sensitivo assinalado e o músculo-chave e o reflexo (pontos e músculos-chave ISNCSCI, ASIA/ISCoS). Desenho original
+- **Ligação questão → Atlas 3D**: depois de responder, as questões de regiões com modelo 3D mostram “Ver no Atlas 3D: <estrutura>”, que abre o atlas com essa estrutura já selecionada (ligação por técnica associada e palavras-chave da resposta/enunciado; cerca de 80 % das questões dessas regiões)
+- Palavra-chave “femoroacetabular” no acetábulo (melhora a ligação das questões de FAI)
+- Correção: botões secundários ilegíveis no modo escuro
+- Testes: mapa de dermátomos e ligação questão → atlas no teste de fumo; validação dos dermátomos
+
 ## v1.6.0 — 2026-12-17
 - **Atlas 3D — coluna**: pars interarticularis de L5 isolada (com vista oblíqua “cão escocês”) e raízes nervosas esquemáticas L4, L5, S1 e C5, C6, C7, com dermátomo, miótomo e reflexo; nova camada “Raízes nervosas”
 - 7 novos casos de localização (espondilólise do bowler, radiculopatias L4/L5/S1 e C5/C6/C7, “stinger”)

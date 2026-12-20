@@ -159,3 +159,15 @@ p{line-height:1.5}
 .a3d-info p{margin:6px 0;font-size:14.5px;line-height:1.45}
 .a3d-carregar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0}
 .copia{width:100%;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--linha);border-radius:12px;padding:10px;background:var(--fundo);color:var(--texto);word-break:break-all;resize:vertical}
+/* mapa de dermátomos (Atlas 3D, raízes nervosas) */
+.dm{margin:10px 0 6px;padding-top:10px;border-top:1px solid var(--linha)}
+.dm h4{margin:0 0 6px;font-size:15px}.dm h4 small{font-weight:400;color:var(--suave)}
+.dm-svg{display:block;width:100%;max-width:320px;margin:0 auto}
+.dm-c{fill:var(--fundo)}.dm-l{fill:none;stroke:var(--suave);stroke-width:1.4;stroke-linejoin:round}
+.dm-p{fill:var(--acento);stroke:var(--cartao);stroke-width:1.8}
+.dm-t{font-size:11px;font-weight:600;fill:var(--suave);paint-order:stroke;stroke:var(--cartao);stroke-width:3px}
+.dm-t.on{fill:var(--texto);font-size:13px;font-weight:800}
+.dm-v{font-size:11px;fill:var(--suave);text-anchor:middle}.dm-s{font-size:9.5px;fill:var(--suave)}
+.dm-lista{margin:8px 0 4px;padding-left:18px;font-size:14px;line-height:1.45}
+.dm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acento);vertical-align:middle;margin-left:3px}
+@media (prefers-color-scheme:dark){.btn.sec{color:#bfe8e2}}

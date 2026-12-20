@@ -276,6 +276,8 @@
         tb.append(el(`<div class="secao">${ic('clapperboard', 16)} Técnica: ${esc(t.nome)}</div>`), animacao(t));
         const ver = el('<button class="btn sec">Ver ficha completa da técnica</button>'); ver.onclick = () => ir(tecnica, t.id); tb.append(ver);
       }
+      const lig = A3 && a3Ligar(q);
+      if (lig) { const b = el(`<button class="btn sec a3link">${ic('box', 18)} Ver no Atlas 3D: ${esc(lig.nome.replace(/ \(.*\)$/, ''))}</button>`); b.onclick = () => ir(atlas3d, lig.reg, lig.id); fb.append(b); }
       const prox = el(`<button class="btn">${estado.i + 1 < lista.length ? `Seguinte ${ic('chevron-right', 18)}` : 'Ver resultado'}</button>`);
       prox.onclick = () => { estado.i++; render(); };
       fb.append(prox);
@@ -423,6 +425,26 @@
   /* ---------- Atlas 3D ---------- */
   const A3 = window.ATLAS3D;
   const a3Est = (reg, id) => A3.REGIOES[reg].E.find(e => e.id === id);
+  /* liga uma questão à estrutura 3D mais provável (técnica associada > palavras-chave na resposta certa > enunciado > explicação) */
+  const a3Norm = (t) => ' ' + (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9.ºª-]+/g, ' ') + ' ';
+  function a3Ligar(q) {
+    let best = null;
+    const tr = a3Norm(q.o[q.c]), tp = a3Norm((q.caso || '') + ' ' + q.p), te = a3Norm(q.e);
+    Object.entries(A3.REGIOES).forEach(([rk, R]) => {
+      if (!R.regioesQ.includes(q.regiao)) return;
+      R.E.forEach(e => {
+        let s = e.tec && q.t === e.tec ? 60 : 0;
+        e.kw.forEach(k => {
+          let kk = a3Norm(k); const n = kk.trim().length;
+          if (n < 3 && !/[0-9]/.test(kk)) return;
+          if (n >= 7 && /[oa] $/.test(kk)) kk = kk.slice(0, -2); // rotuliano ~ rotuliana
+          const w = kk.trim().length; if (tr.includes(kk)) s += 4 * w; if (tp.includes(kk)) s += 2 * w; if (te.includes(kk)) s += w;
+        });
+        if (s >= 12 && (!best || s > best.s)) best = { s, reg: rk, id: e.id, nome: e.nome };
+      });
+    });
+    return best;
+  }
   const a3Questoes = (reg, e) => Q.filter(q => A3.REGIOES[reg].regioesQ.includes(q.regiao) && e.kw.some(k => ((q.caso || '') + ' ' + q.p + ' ' + (q.e || '')).toLowerCase().includes(k.toLowerCase())));
   function a3Viewer(caixa, reg, opt, pronto) {
     caixa.innerHTML = '<p class="fonte a3d-carregar">A carregar o modelo 3D…</p>';
@@ -452,7 +474,7 @@
     });
     const b = el(`<button class="btn">${ic('target', 18)} Quiz 3D misto (10 casos de todas as regiões)</button>`); b.onclick = () => ir(quiz3d, null); $app.append(b);
   }
-  function atlas3d(reg) {
+  function atlas3d(reg, selInicial) {
     const R = A3.REGIOES[reg];
     $app.append(el(`<div><h1>Atlas 3D · ${esc(R.nome)}</h1><p class="sub">Arraste para rodar, dois dedos para zoom, toque numa estrutura para a identificar.</p></div>`));
     const caixa = el('<div class="a3d"></div>'), info = el('<div class="cartao a3d-info"></div>');
@@ -461,7 +483,8 @@
       const leg = el(`<button class="chip">${ic('book', 14)} Legendas</button>`);
       leg.onclick = () => { leg.classList.toggle('on'); v.legendas(leg.classList.contains('on')); };
       const bar = a3Barra(v, reg); bar.lastElementChild.append(leg);
-      caixa.after(bar, info); mostrar(null);
+      window.__a3dMostrar = mostrar; // usado pelos testes
+      caixa.after(bar, info); mostrar(selInicial && a3Est(reg, selInicial) ? selInicial : null);
       const b = el(`<button class="btn">${ic('target', 18)} Quiz 3D · ${esc(R.nome)} (10)</button>`); b.onclick = () => ir(quiz3d, reg); info.after(b);
     });
     function mostrar(id) {
@@ -476,6 +499,7 @@
       info.querySelector('[data-a=o]').onclick = () => { v.ocultar(id); mostrar(null); };
       info.querySelector('[data-a=i]').onclick = () => v.isolar(id);
       if (t) info.querySelector('[data-a=t]').onclick = () => ir(tecnica, t.id);
+      if (window.DERMATOMOS && window.DERMATOMOS.DERM[id]) info.append(el(window.DERMATOMOS.cartao(id)));
       if (rel.length) { const b = el(`<button class="btn sec">Praticar ${Math.min(20, rel.length)} questões sobre esta estrutura</button>`); b.onclick = () => ir(quiz, baralhar(rel).slice(0, 20), { titulo: e.nome }); info.append(b); }
     }
   }

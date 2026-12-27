@@ -171,3 +171,13 @@ p{line-height:1.5}
 .dm-lista{margin:8px 0 4px;padding-left:18px;font-size:14px;line-height:1.45}
 .dm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acento);vertical-align:middle;margin-left:3px}
 @media (prefers-color-scheme:dark){.btn.sec{color:#bfe8e2}}
+
+/* ---- HC e exame objetivo ---- */
+.pesquisa{width:100%;font:inherit;font-size:16px;padding:12px 14px;margin-bottom:12px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao);color:var(--texto)}
+.doc{margin-top:12px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.doc h3{font-size:17px;margin:18px 0 6px;color:var(--verde2)}
+.doc ul,.doc ol{padding-left:20px}.doc li{margin:4px 0}
+.doc .scroll{overflow-x:auto}.doc table{width:100%;border-collapse:collapse;font-size:13px}
+.doc th,.doc td{border:1px solid var(--linha);padding:6px;text-align:left;vertical-align:top;overflow-wrap:normal}
+.doc .note{font-size:12.5px;color:var(--suave)}
+.doc .warn{border-left:4px solid var(--acento);background:var(--menta);padding:10px 12px;border-radius:8px;margin-top:12px}

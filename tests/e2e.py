@@ -10,6 +10,17 @@ async def main():
         for modo in ['Quiz rápido', 'Ecografia', 'Atlas de técnicas', 'Clase Taller', 'Casos clínicos']:
             await pg.click('#btnInicio'); await pg.click(f'text={modo}'); await pg.wait_for_timeout(400)
             if await pg.locator('.opcao').count(): await pg.click('.opcao >> nth=0'); await pg.wait_for_timeout(300)
+        # HC e exame objetivo: cada região abre com todos os separadores; a pesquisa filtra
+        await pg.click('#btnInicio'); await pg.click('text=HC e exame objetivo')
+        ids = await pg.evaluate("window.HCEO.map(h => h.id)")
+        for i in ids:
+            await pg.click('#btnInicio'); await pg.click('text=HC e exame objetivo'); await pg.click(f'[data-hc="{i}"]')
+            for k in range(await pg.locator('.chip[data-k]').count()):
+                await pg.locator('.chip[data-k]').nth(k).click()
+                if len(await pg.inner_text('.doc')) < 200: errs.append(f'HC/EO vazio em {i}')
+                if await pg.evaluate('document.documentElement.scrollWidth') > 400: errs.append(f'largura excedida em {i}')
+        await pg.click('#btnInicio'); await pg.click('text=HC e exame objetivo'); await pg.fill('.pesquisa', 'lachman')
+        if not 0 < await pg.locator('[data-hc]').count() < len(ids): errs.append('pesquisa HC/EO não filtra')
         # Atlas 3D: cada região abre, aceita toques, camadas e vistas; o toque na âncora de uma estrutura seleciona-a
         for reg, alvo in [('Joelho', 'lcm'), ('Ombro', 'deltoide'), ('Tornozelo e pé', 'calcaneo'), ('Anca e virilha', 'gluteo_medio'), ('Coxa', 'vasto_lateral'),
                           ('Cotovelo', 'braquiorradial'), ('Punho e mão', 'mc5'), ('Coluna lombar', 'eretores'), ('Coluna cervical', 'trapezio')]:

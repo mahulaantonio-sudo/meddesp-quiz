@@ -115,6 +115,7 @@
     $app.querySelector('#bLer').onclick = () => ir(leitura);
     const g = el('<div class="grelha"></div>');
     const modos = [
+      ['book-open', 'HC e exame objetivo', 'História clínica e exame por região', () => ir(hceoLista)],
       ['users', 'Clase Taller', 'Aprender por etapas: orientação, trabalho, debate, conclusões', () => ir(talleres)],
       ['zap', 'Quiz rápido', '10 questões aleatórias', () => ir(quiz, baralhar(Q).slice(0, 10), { titulo: 'Quiz rápido' })],
       ['stethoscope', 'Casos clínicos', 'Raciocínio a partir de cenários', () => ir(quiz, baralhar(Q.filter(q => q.tipo === 'caso')).slice(0, 20), { titulo: 'Casos clínicos' })],
@@ -420,6 +421,34 @@
       </div></section>`);
     c.querySelector('.av').append(animacao(t)); $app.append(c);
     if (rel.length) { const b = el(`<button class="btn">Praticar ${Math.min(20, rel.length)} questões sobre esta técnica</button>`); b.onclick = () => ir(quiz, baralhar(rel).slice(0, 20), { titulo: t.nome }); $app.append(b); }
+  }
+
+  /* ---------- história clínica e exame objetivo ---------- */
+  function hceoLista() {
+    $app.append(el(`<div><h1>HC e exame objetivo</h1><p class="sub">${window.HCEO.length} regiões. A pesquisa também procura dentro do texto (ex.: Lachman, Ottawa, Doha).</p><input class="pesquisa" type="search" placeholder="Procurar região, teste ou sinal" aria-label="Procurar"></div>`));
+    const g = el('<div class="grelha"></div>'); $app.append(g);
+    const texto = (h) => (h.nome || h.name) + ' ' + (h.hc + h.eo + (h.extra || '')).replace(/<[^>]+>/g, ' ');
+    const pintar = (q) => {
+      g.innerHTML = '';
+      window.HCEO.filter(h => !q || texto(h).toLowerCase().includes(q)).forEach(h => {
+        const b = el(`<button class="modo" data-hc="${h.id}"><b>${esc(h.name)}</b><small>${h.hc ? 'História clínica · Exame' : 'Exame objetivo'}${h.extra ? ' · Protocolo' : ''}</small></button>`);
+        b.onclick = () => ir(hceoRegiao, h.id); g.append(b);
+      });
+      if (!g.children.length) g.append(el('<p class="vazio">Nada encontrado.</p>'));
+    };
+    $app.querySelector('.pesquisa').oninput = (e) => pintar(e.target.value.trim().toLowerCase());
+    pintar('');
+  }
+  function hceoRegiao(id) {
+    const h = window.HCEO.find(x => x.id === id);
+    const abas = [['hc', 'História clínica'], ['eo', 'Exame objetivo'], ['extra', 'Protocolo detalhado']].filter(a => h[a[0]]);
+    $app.append(el(`<div><h1>${esc(h.name)}</h1></div>`));
+    const chips = el('<div class="chips"></div>'), corpo = el('<article class="cartao doc"></article>');
+    const mostrar = (k) => { corpo.innerHTML = h[k]; chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.k === k)); };
+    abas.forEach(([k, n]) => { const c = el(`<button class="chip" data-k="${k}">${n}</button>`); c.onclick = () => mostrar(k); chips.append(c); });
+    $app.append(chips, corpo); mostrar(abas[0][0]);
+    const rel = Q.filter(q => q.regiao === h.regiao);
+    if (rel.length) { const b = el(`<button class="btn">Praticar questões: ${esc(h.regiao)}</button>`); b.onclick = () => ir(quiz, baralhar(rel).slice(0, 20), { titulo: h.regiao }); $app.append(b); }
   }
 
   /* ---------- Atlas 3D ---------- */

@@ -15,9 +15,11 @@
 - [ ] Modo escuro manual e tamanho de letra ajustável.
 
 ## A verificar
-- (vazio)
+- HC/EO mão: posição do stress em valgo do LCU do polegar (documento: 10°; referência habitual: 0° e 30°)
+- HC/EO lombar: confirmar os itens assinalados com * na história clínica
 
 ## Feito
+- Secção HC e exame objetivo por região (v1.8.0)
 - v1.7.0 — mapa de dermátomos ao selecionar uma raiz no Atlas 3D; botão “Ver no Atlas 3D” no feedback das questões; botões secundários legíveis no modo escuro.
 - v1.6.0 — pars interarticularis e raízes nervosas (L4–S1, C5–C7) no Atlas 3D; legendas na superfície; exportar/importar progresso.
 - v1.5.0 — Atlas 3D completo: + anca/virilha, coxa, cotovelo, punho/mão, coluna lombar e cervical (125 novas estruturas, 82 casos).

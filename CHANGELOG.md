@@ -1,5 +1,10 @@
 # Registo de alterações
 
+## v1.8.0 — 2026-12-27
+- **HC e exame objetivo**: nova secção com história clínica e exame objetivo de 12 regiões (ombro, punho, mão e dedos, coluna lombar, pubalgia, adutores, coxa anterior e posterior, joelho, tornozelo, Aquiles e pé), a partir dos documentos do autor, com pesquisa no texto e ligação às questões da região
+- Sem figuras de terceiros (o algoritmo do ombro foi refeito em tabela)
+- Teste de fumo cobre a nova secção
+
 ## v1.7.0 — 2026-12-20
 - **Atlas 3D — mapa de dermátomos**: ao selecionar uma raiz nervosa (L4, L5, S1, C5, C6, C7) aparece um mapa esquemático do membro (vistas anterior e posterior) com o dermátomo destacado, os vizinhos em tom suave, o ponto-chave sensitivo assinalado e o músculo-chave e o reflexo (pontos e músculos-chave ISNCSCI, ASIA/ISCoS). Desenho original
 - **Ligação questão → Atlas 3D**: depois de responder, as questões de regiões com modelo 3D mostram “Ver no Atlas 3D: <estrutura>”, que abre o atlas com essa estrutura já selecionada (ligação por técnica associada e palavras-chave da resposta/enunciado; cerca de 80 % das questões dessas regiões)
